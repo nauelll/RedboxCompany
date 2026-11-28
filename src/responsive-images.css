@@ -936,3 +936,74 @@ img {
       #171516 100%) !important;
   }
 }
+
+
+/* Light warm-grey REDBOX grid: stronger red lines with dark editorial typography. */
+.hero {
+  background: #eae6e1 !important;
+}
+
+.hero::before {
+  opacity: 1 !important;
+  background-image:
+    linear-gradient(rgba(217, 47, 43, .30) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217, 47, 43, .30) 1px, transparent 1px),
+    linear-gradient(rgba(217, 47, 43, .11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217, 47, 43, .11) 1px, transparent 1px) !important;
+  background-size: 54px 54px, 54px 54px, 13.5px 13.5px, 13.5px 13.5px !important;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 0%, rgba(0,0,0,.94) 68%, rgba(0,0,0,.55) 100%) !important;
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 0%, rgba(0,0,0,.94) 68%, rgba(0,0,0,.55) 100%) !important;
+}
+
+.hero-shade {
+  background: linear-gradient(90deg,
+    rgba(234,230,225,.96) 0%,
+    rgba(234,230,225,.91) 40%,
+    rgba(234,230,225,.62) 58%,
+    rgba(234,230,225,.08) 100%) !important;
+}
+
+.hero-topline,
+.hero-bottomline,
+.hero-kicker,
+.hero-scroll {
+  color: #242120 !important;
+}
+
+.hero h1,
+.hero-line {
+  color: #1c1c1c !important;
+}
+
+.hero-line-accent {
+  color: #d92f2b !important;
+}
+
+.hero-link {
+  color: #1c1c1c !important;
+  border-color: rgba(28,28,28,.48) !important;
+}
+
+.hero-link:hover,
+.hero-link:focus-visible {
+  color: #d92f2b !important;
+  border-color: #d92f2b !important;
+}
+
+.hero-stamp {
+  color: #d92f2b !important;
+}
+
+.hero::after {
+  color: rgba(217,47,43,.075) !important;
+}
+
+@media (max-width: 600px) {
+  .hero-shade {
+    background: linear-gradient(180deg,
+      rgba(234,230,225,.04) 0%,
+      rgba(234,230,225,.10) 43%,
+      rgba(234,230,225,.91) 65%,
+      #eae6e1 100%) !important;
+  }
+}
