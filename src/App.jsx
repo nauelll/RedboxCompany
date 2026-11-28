@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import "./responsive-images.css";
 import { REDBOX, SOCIAL_LINKS } from "./data/brand.js";
-import { PROMOS, GALERI FOTO_ITEMS } from "./data/editorial.js";
+import { CAMPAIGNS, LOOKBOOK_ITEMS } from "./data/editorial.js";
 
 const LOGO_SRC = "/assets/logo/logo-lockup.png";
 
@@ -394,11 +394,11 @@ function App() {
     closeLightboxRef.current?.focus();
     const handleLightboxKeys = (event) => {
       if (event.key === "Escape") setLightboxIndex(null);
-      if (event.key === "ArrowRight" && GALERI FOTO_ITEMS.length > 1) {
-        setLightboxIndex((index) => (index + 1) % GALERI FOTO_ITEMS.length);
+      if (event.key === "ArrowRight" && LOOKBOOK_ITEMS.length > 1) {
+        setLightboxIndex((index) => (index + 1) % LOOKBOOK_ITEMS.length);
       }
-      if (event.key === "ArrowLeft" && GALERI FOTO_ITEMS.length > 1) {
-        setLightboxIndex((index) => (index - 1 + GALERI FOTO_ITEMS.length) % GALERI FOTO_ITEMS.length);
+      if (event.key === "ArrowLeft" && LOOKBOOK_ITEMS.length > 1) {
+        setLightboxIndex((index) => (index - 1 + LOOKBOOK_ITEMS.length) % LOOKBOOK_ITEMS.length);
       }
       if (event.key === "Tab") {
         const dialog = closeLightboxRef.current?.closest(".lightbox");
@@ -438,7 +438,7 @@ function App() {
   };
   const moveLightbox = (direction) => {
     setLightboxIndex(
-      (index) => (index + direction + GALERI FOTO_ITEMS.length) % GALERI FOTO_ITEMS.length,
+      (index) => (index + direction + LOOKBOOK_ITEMS.length) % LOOKBOOK_ITEMS.length,
     );
   };
   const handleTouchStart = (event) => {
@@ -447,12 +447,12 @@ function App() {
   const handleTouchEnd = (event) => {
     if (touchStartX.current === null) return;
     const distance = event.changedTouches[0].clientX - touchStartX.current;
-    if (GALERI FOTO_ITEMS.length > 1 && Math.abs(distance) > 48) {
+    if (LOOKBOOK_ITEMS.length > 1 && Math.abs(distance) > 48) {
       moveLightbox(distance < 0 ? 1 : -1);
     }
     touchStartX.current = null;
   };
-  const currentLookbookItem = lightboxIndex === null ? null : GALERI FOTO_ITEMS[lightboxIndex];
+  const currentLookbookItem = lightboxIndex === null ? null : LOOKBOOK_ITEMS[lightboxIndex];
 
   return (
     <>
@@ -675,9 +675,9 @@ function App() {
             <p>Koleksi foto gaya REDBOX.</p>
           </div>
 
-          {GALERI FOTO_ITEMS.length ? (
+          {LOOKBOOK_ITEMS.length ? (
             <div className="lookbook-grid">
-              {GALERI FOTO_ITEMS.map((item, index) => (
+              {LOOKBOOK_ITEMS.map((item, index) => (
                 <button
                   className={`lookbook-item ${item.layout === "landscape" ? "is-landscape" : ""}`}
                   key={item.image}
@@ -722,25 +722,25 @@ function App() {
             <p>Cerita dan kegiatan REDBOX.</p>
           </div>
 
-          {PROMOS.length ? (
+          {CAMPAIGNS.length ? (
             <>
               <article className="featured-campaign">
                 <img
-                  src={PROMOS[0].image}
-                  alt={PROMOS[0].imageAlt}
+                  src={CAMPAIGNS[0].image}
+                  alt={CAMPAIGNS[0].imageAlt}
                   loading="lazy"
                   onError={hideMissingImage}
                 />
                 <div className="featured-campaign-shade" />
                 <div className="featured-campaign-copy">
-                  <span>{PROMOS[0].year}</span>
-                  <h3>{PROMOS[0].title}</h3>
-                  <p>{PROMOS[0].description}</p>
+                  <span>{CAMPAIGNS[0].year}</span>
+                  <h3>{CAMPAIGNS[0].title}</h3>
+                  <p>{CAMPAIGNS[0].description}</p>
                 </div>
               </article>
-              {PROMOS.length > 1 && (
+              {CAMPAIGNS.length > 1 && (
                 <div className="campaign-grid">
-                  {PROMOS.slice(1).map((campaign) => (
+                  {CAMPAIGNS.slice(1).map((campaign) => (
                     <article className="campaign-archive-item" key={`${campaign.year}-${campaign.title}`}>
                       <img
                         src={campaign.image}
@@ -896,7 +896,7 @@ function App() {
           >
             <span aria-hidden="true">×</span>
           </button>
-          {GALERI FOTO_ITEMS.length > 1 && (
+          {LOOKBOOK_ITEMS.length > 1 && (
             <button
               className="lightbox-control lightbox-previous"
               type="button"
@@ -910,10 +910,10 @@ function App() {
             <img src={currentLookbookItem.image} alt={currentLookbookItem.alt} />
             <p>{currentLookbookItem.caption}</p>
             <span className="lightbox-counter">
-              {String(lightboxIndex + 1).padStart(2, "0")} / {String(GALERI FOTO_ITEMS.length).padStart(2, "0")}
+              {String(lightboxIndex + 1).padStart(2, "0")} / {String(LOOKBOOK_ITEMS.length).padStart(2, "0")}
             </span>
           </div>
-          {GALERI FOTO_ITEMS.length > 1 && (
+          {LOOKBOOK_ITEMS.length > 1 && (
             <button
               className="lightbox-control lightbox-next"
               type="button"
