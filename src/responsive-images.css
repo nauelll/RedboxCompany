@@ -753,3 +753,118 @@ img {
     letter-spacing: .9px !important;
   }
 }
+
+
+/* Final hero composition: close the visual gap and make the campaign feel intentional. */
+@media (min-width: 901px) {
+  .hero {
+    height: clamp(650px, 54vw, 730px) !important;
+    min-height: 650px !important;
+    background:
+      radial-gradient(ellipse at 70% 46%, rgba(255,255,255,.075), transparent 34%),
+      linear-gradient(112deg, #252525 0%, #202020 62%, #292929 100%) !important;
+  }
+
+  .hero::after {
+    content: "REDBOX";
+    position: absolute;
+    z-index: 0;
+    left: 35%;
+    bottom: 1%;
+    color: rgba(255,255,255,.035);
+    font-size: clamp(150px, 19vw, 300px);
+    font-weight: 900;
+    line-height: .8;
+    letter-spacing: -.09em;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .hero-copy {
+    left: 8% !important;
+    right: 47% !important;
+    max-width: 700px !important;
+    z-index: 2 !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(88px, 7.6vw, 128px) !important;
+    line-height: .82 !important;
+    white-space: nowrap;
+  }
+
+  .hero-image {
+    right: 8% !important;
+    width: min(39vw, 520px) !important;
+    max-height: 83% !important;
+    z-index: 1 !important;
+    padding: 8px !important;
+    border-color: rgba(255,255,255,.58) !important;
+    box-shadow: 0 30px 78px rgba(0,0,0,.42) !important;
+  }
+
+  .hero-shade {
+    z-index: 0 !important;
+    background: linear-gradient(90deg,
+      #252525 0%,
+      rgba(37,37,37,.98) 34%,
+      rgba(37,37,37,.82) 52%,
+      rgba(37,37,37,.12) 100%) !important;
+  }
+
+  .hero-topline,
+  .hero-bottomline,
+  .hero-stamp,
+  .hero-scroll {
+    z-index: 3 !important;
+  }
+
+  .hero-stamp {
+    right: 6.5% !important;
+    top: 10% !important;
+    width: 112px !important;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .hero-copy {
+    left: 6% !important;
+    right: 45% !important;
+  }
+
+  .hero-image {
+    right: 5% !important;
+    width: 42vw !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(62px, 7.8vw, 82px) !important;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero::after {
+    content: "REDBOX";
+    position: absolute;
+    z-index: 0;
+    left: 4%;
+    bottom: 3%;
+    color: rgba(255,255,255,.035);
+    font-size: 26vw;
+    font-weight: 900;
+    letter-spacing: -.09em;
+    pointer-events: none;
+  }
+
+  .hero-copy,
+  .hero-topline,
+  .hero-bottomline {
+    z-index: 2 !important;
+  }
+}
+
+/* Reduce the oversized blank lead-in before the first section label. */
+.intro {
+  padding-top: clamp(48px, 6vw, 82px) !important;
+}
