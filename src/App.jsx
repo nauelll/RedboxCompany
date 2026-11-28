@@ -550,7 +550,7 @@ function App() {
           <img
             className="hero-image"
             src="/assets/images/hero.jpg"
-            alt="REDBOX youth fashion campaign"
+            alt="Foto kampanye koleksi pakaian REDBOX"
             fetchPriority="high"
             onError={hideMissingImage}
           />
