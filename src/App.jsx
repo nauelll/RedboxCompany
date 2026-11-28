@@ -2,39 +2,39 @@ import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import "./responsive-images.css";
 import { REDBOX, SOCIAL_LINKS } from "./data/brand.js";
-import { CAMPAIGNS, LOOKBOOK_ITEMS } from "./data/editorial.js";
+import { PROMOS, GALERI FOTO_ITEMS } from "./data/editorial.js";
 
 const LOGO_SRC = "/assets/logo/logo-lockup.png";
 
 const collections = [
   {
     number: "01",
-    name: "SHORT SLEEVE",
-    description: "Easy tees for every day.",
+    name: "KAOS PENDEK",
+    description: "Kaos nyaman untuk kegiatan sehari-hari.",
     image: "/assets/images/short-sleeve.jpg",
   },
   {
     number: "02",
-    name: "LONG SLEEVE",
-    description: "Light layers for cool days.",
+    name: "KAOS PANJANG",
+    description: "Nyaman dipakai saat cuaca sejuk.",
     image: "/assets/images/long-sleeve.jpg",
   },
   {
     number: "03",
-    name: "POLO",
-    description: "Clean collars, everyday comfort.",
+    name: "KEMEJA POLO",
+    description: "Tampilan rapi dengan kenyamanan sepanjang hari.",
     image: "/assets/images/polo.jpg",
   },
   {
     number: "04",
-    name: "PANTS",
-    description: "Made for moving and exploring.",
+    name: "CELANA",
+    description: "Nyaman untuk bergerak dan beraktivitas.",
     image: "/assets/images/pants.jpg",
   },
   {
     number: "05",
-    name: "COLLECTIONS",
-    description: "Discover the latest REDBOX series.",
+    name: "KOLEKSI TERBARU",
+    description: "Lihat pilihan koleksi terbaru REDBOX.",
     image: "/assets/images/collections.jpg",
   },
 ];
@@ -394,11 +394,11 @@ function App() {
     closeLightboxRef.current?.focus();
     const handleLightboxKeys = (event) => {
       if (event.key === "Escape") setLightboxIndex(null);
-      if (event.key === "ArrowRight" && LOOKBOOK_ITEMS.length > 1) {
-        setLightboxIndex((index) => (index + 1) % LOOKBOOK_ITEMS.length);
+      if (event.key === "ArrowRight" && GALERI FOTO_ITEMS.length > 1) {
+        setLightboxIndex((index) => (index + 1) % GALERI FOTO_ITEMS.length);
       }
-      if (event.key === "ArrowLeft" && LOOKBOOK_ITEMS.length > 1) {
-        setLightboxIndex((index) => (index - 1 + LOOKBOOK_ITEMS.length) % LOOKBOOK_ITEMS.length);
+      if (event.key === "ArrowLeft" && GALERI FOTO_ITEMS.length > 1) {
+        setLightboxIndex((index) => (index - 1 + GALERI FOTO_ITEMS.length) % GALERI FOTO_ITEMS.length);
       }
       if (event.key === "Tab") {
         const dialog = closeLightboxRef.current?.closest(".lightbox");
@@ -438,7 +438,7 @@ function App() {
   };
   const moveLightbox = (direction) => {
     setLightboxIndex(
-      (index) => (index + direction + LOOKBOOK_ITEMS.length) % LOOKBOOK_ITEMS.length,
+      (index) => (index + direction + GALERI FOTO_ITEMS.length) % GALERI FOTO_ITEMS.length,
     );
   };
   const handleTouchStart = (event) => {
@@ -447,17 +447,17 @@ function App() {
   const handleTouchEnd = (event) => {
     if (touchStartX.current === null) return;
     const distance = event.changedTouches[0].clientX - touchStartX.current;
-    if (LOOKBOOK_ITEMS.length > 1 && Math.abs(distance) > 48) {
+    if (GALERI FOTO_ITEMS.length > 1 && Math.abs(distance) > 48) {
       moveLightbox(distance < 0 ? 1 : -1);
     }
     touchStartX.current = null;
   };
-  const currentLookbookItem = lightboxIndex === null ? null : LOOKBOOK_ITEMS[lightboxIndex];
+  const currentLookbookItem = lightboxIndex === null ? null : GALERI FOTO_ITEMS[lightboxIndex];
 
   return (
     <>
       {loading && (
-        <div className="loading-screen" aria-label="Loading REDBOX" role="status">
+        <div className="loading-screen" aria-label="Memuat REDBOX" role="status">
           <span className="loading-logo">
             <img src={LOGO_SRC} alt="" />
           </span>
@@ -466,19 +466,19 @@ function App() {
       )}
 
       <div className="announcement-bar">
-        <span>MADE TO BE YOU.</span>
-        <span>YOUTH FASHION · EST. {REDBOX.established}</span>
+        <span>BEBAS JADI DIRIMU.</span>
+        <span>PAKAIAN ANAK & REMAJA · SEJAK {REDBOX.established}</span>
       </div>
 
       <header className={`site-header ${headerScrolled ? "is-scrolled" : ""}`}>
-        <a className="brand-logo" href="#home" aria-label="REDBOX Official home" onClick={closeMenu}>
+        <a className="brand-logo" href="#home" aria-label="Beranda resmi REDBOX" onClick={closeMenu}>
           <img src={LOGO_SRC} alt="" />
         </a>
 
         <button
           className={`menu-toggle ${menuOpen ? "is-open" : ""}`}
           type="button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
           aria-expanded={menuOpen}
           aria-controls="main-navigation"
           onClick={() => setMenuOpen((open) => !open)}
@@ -490,19 +490,19 @@ function App() {
           <button
             className="mobile-menu-backdrop"
             type="button"
-            aria-label="Close navigation menu"
+            aria-label="Tutup menu navigasi"
             onClick={closeMenu}
           />
         )}
 
         <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} id="main-navigation" aria-label="Main navigation">
           {[
-            ["home", "HOME"],
-            ["collection", "COLLECTION"],
-            ["lookbook", "LOOKBOOK"],
-            ["campaign", "CAMPAIGN"],
-            ["about", "ABOUT"],
-            ["contact", "CONTACT"],
+            ["home", "BERANDA"],
+            ["collection", "KOLEKSI"],
+            ["lookbook", "GALERI FOTO"],
+            ["campaign", "PROMO"],
+            ["about", "TENTANG"],
+            ["contact", "KONTAK"],
           ].map(([id, label]) => (
             <a
               className={
@@ -524,10 +524,10 @@ function App() {
           ))}
           <ShopLink
             className="mobile-nav-shop"
-            label="Shop REDBOX Official on Shopee"
+            label="Belanja di toko resmi REDBOX di Shopee"
             onClick={closeMenu}
           >
-            ONLINE STORE ↗
+            BELANJA ONLINE ↗
           </ShopLink>
           <a
             className="mobile-nav-whatsapp"
@@ -540,8 +540,8 @@ function App() {
           </a>
         </nav>
 
-        <ShopLink className="header-shop" label="Shop REDBOX Official on Shopee">
-          SHOP ONLINE <span aria-hidden="true">↗</span>
+        <ShopLink className="header-shop" label="Belanja di toko resmi REDBOX di Shopee">
+          BELANJA ONLINE <span aria-hidden="true">↗</span>
         </ShopLink>
       </header>
 
@@ -557,23 +557,23 @@ function App() {
           <div className="hero-shade" />
 
           <div className="hero-topline">
-            <span>YOUTH FASHION LABEL</span>
+            <span>MEREK PAKAIAN ANAK & REMAJA</span>
             <span>EST. {REDBOX.established} — {REDBOX.country.toUpperCase()}</span>
           </div>
 
           <div className="hero-copy">
-            <p className="hero-kicker">Built for movement. Made for expression.</p>
+            <p className="hero-kicker">Nyaman bergerak. Bebas berekspresi.</p>
             <h1 id="hero-title">
-              <span className="hero-line">MADE TO</span>
-              <span className="hero-line hero-line-accent">BE YOU.</span>
+              <span className="hero-line">BEBAS JADI</span>
+              <span className="hero-line hero-line-accent">DIRIMU.</span>
             </h1>
             <a className="hero-link magnetic-button" href="#collection" ref={heroLinkRef} data-magnetic>
-                SHOP COLLECTION <span aria-hidden="true">↗</span>
+                SHOP KOLEKSI <span aria-hidden="true">↗</span>
             </a>
           </div>
 
-          <a className="hero-scroll" href="#about" aria-label="Scroll to brand introduction">
-            <span>SCROLL TO EXPLORE</span>
+          <a className="hero-scroll" href="#about" aria-label="Gulir untuk mengenal REDBOX">
+            <span>GULIR UNTUK MELIHAT</span>
             <span className="scroll-line" aria-hidden="true" />
           </a>
 
@@ -584,7 +584,7 @@ function App() {
               </defs>
               <circle cx="60" cy="60" r="31" />
               <text>
-                <textPath href="#redbox-stamp-path">REDBOX · YOUTH FASHION · EST. 2021 · </textPath>
+                <textPath href="#redbox-stamp-path">REDBOX · PAKAIAN ANAK & REMAJA · SEJAK 2021 · </textPath>
               </text>
               <text className="stamp-center" x="60" y="68" textAnchor="middle">R</text>
             </svg>
@@ -598,20 +598,18 @@ function App() {
 
         <section className="intro" id="about" aria-labelledby="intro-title" data-reveal data-animation="fade-up">
           <div className="section-index">
-            <span>01 / ABOUT REDBOX</span>
-            <span>OUR IDENTITY</span>
+            <span>01 / TENTANG REDBOX</span>
+            <span>IDENTITAS KAMI</span>
           </div>
 
           <div className="intro-main">
-            <h2 id="intro-title">A GENERATION<br /><span>WITHOUT LIMITS.</span></h2>
+            <h2 id="intro-title">GENERASI<br /><span>TANPA BATAS.</span></h2>
             <div className="intro-description">
               <p>
-                REDBOX is a youth fashion label built around confidence, creativity, and
-                individuality. Since 2021, we have created styles for a generation that moves
-                differently, thinks freely, and expresses itself without boundaries.
+                REDBOX adalah merek pakaian anak dan remaja yang mengutamakan rasa percaya diri, kreativitas, dan kebebasan berekspresi. Sejak 2021, REDBOX menghadirkan pakaian untuk usia 9–17 tahun agar bebas bergerak, nyaman beraktivitas, dan tampil dengan gaya sendiri.
               </p>
               <a className="text-link" href="#story">
-                OUR PHILOSOPHY <span aria-hidden="true">↗</span>
+                FILOSOFI KAMI <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
@@ -632,18 +630,18 @@ function App() {
         <section className="collection" id="collection" aria-labelledby="collection-title" data-reveal data-animation="fade-left">
           <div className="collection-heading">
             <div>
-              <span className="section-label">02 / THE COLLECTION</span>
-              <h2 id="collection-title">DAILY UNIFORM.</h2>
+              <span className="section-label">02 / THE KOLEKSI</span>
+              <h2 id="collection-title">PAKAIAN SEHARI-HARI.</h2>
             </div>
-            <p>Pieces made to move, play, explore, and express.</p>
+            <p>Pakaian nyaman untuk bergerak, bermain, beraktivitas, dan berekspresi.</p>
           </div>
 
           <div className="collection-list">
             {collections.map((item) => (
               <ShopLink
                 className="collection-item"
-                label={`Shop ${item.name} at REDBOX Official on Shopee`}
-                cursorLabel="VIEW"
+                label={`Lihat ${item.name} di toko resmi REDBOX di Shopee`}
+                cursorLabel="LIHAT"
                 key={item.number}
               >
                 <div className="collection-photo">
@@ -661,7 +659,7 @@ function App() {
                     <h3>{item.name}</h3>
                     <p>{item.description}</p>
                   </div>
-                  <span>SHOP NOW ↗</span>
+                  <span>BELI SEKARANG ↗</span>
                 </div>
               </ShopLink>
             ))}
@@ -671,21 +669,21 @@ function App() {
         <section className="lookbook-section" id="lookbook" aria-labelledby="lookbook-title" data-reveal data-animation="fade-up">
           <div className="editorial-section-heading">
             <div>
-              <span className="section-label">03 / VISUAL JOURNAL</span>
-              <h2 id="lookbook-title">LOOKBOOK<span>.</span></h2>
+              <span className="section-label">03 / GALERI FOTO</span>
+              <h2 id="lookbook-title">GALERI FOTO<span>.</span></h2>
             </div>
-            <p>REDBOX through the lens.</p>
+            <p>Koleksi foto gaya REDBOX.</p>
           </div>
 
-          {LOOKBOOK_ITEMS.length ? (
+          {GALERI FOTO_ITEMS.length ? (
             <div className="lookbook-grid">
-              {LOOKBOOK_ITEMS.map((item, index) => (
+              {GALERI FOTO_ITEMS.map((item, index) => (
                 <button
                   className={`lookbook-item ${item.layout === "landscape" ? "is-landscape" : ""}`}
                   key={item.image}
                   type="button"
                   data-cursor-label="EXPLORE"
-                  aria-label={`Open lookbook image ${item.number || String(index + 1).padStart(2, "0")}`}
+                  aria-label={`Buka foto galeri ${item.number || String(index + 1).padStart(2, "0")}`}
                   onClick={(event) => {
                     lightboxTriggerRef.current = event.currentTarget;
                     setLightboxIndex(index);
@@ -707,10 +705,10 @@ function App() {
               <span className="empty-index">RB / 001</span>
               <span className="empty-wordmark" aria-hidden="true">REDBOX</span>
               <div>
-                <span className="section-label">THE VISUAL JOURNAL</span>
-                <p>Official REDBOX lookbook photography will appear here when available.</p>
+                <span className="section-label">GALERI FOTO REDBOX</span>
+                <p>Foto pilihan REDBOX akan ditampilkan di sini.</p>
               </div>
-              <span className="empty-note">LOOKBOOK ASSETS · LOCAL FILES</span>
+              <span className="empty-note">GALERI FOTO ASSETS · LOCAL FILES</span>
             </div>
           )}
         </section>
@@ -718,31 +716,31 @@ function App() {
         <section className="archive-section" id="campaign" aria-labelledby="campaign-title" data-reveal data-animation="scale">
           <div className="editorial-section-heading">
             <div>
-              <span className="section-label">04 / CAMPAIGN ARCHIVE</span>
-              <h2 id="campaign-title">BEYOND THE <span>ORDINARY.</span></h2>
+              <span className="section-label">04 / PROMO ARCHIVE</span>
+              <h2 id="campaign-title">LEBIH DARI <span>ORDINARY.</span></h2>
             </div>
-            <p>Visual stories from REDBOX.</p>
+            <p>Cerita dan kegiatan REDBOX.</p>
           </div>
 
-          {CAMPAIGNS.length ? (
+          {PROMOS.length ? (
             <>
               <article className="featured-campaign">
                 <img
-                  src={CAMPAIGNS[0].image}
-                  alt={CAMPAIGNS[0].imageAlt}
+                  src={PROMOS[0].image}
+                  alt={PROMOS[0].imageAlt}
                   loading="lazy"
                   onError={hideMissingImage}
                 />
                 <div className="featured-campaign-shade" />
                 <div className="featured-campaign-copy">
-                  <span>{CAMPAIGNS[0].year}</span>
-                  <h3>{CAMPAIGNS[0].title}</h3>
-                  <p>{CAMPAIGNS[0].description}</p>
+                  <span>{PROMOS[0].year}</span>
+                  <h3>{PROMOS[0].title}</h3>
+                  <p>{PROMOS[0].description}</p>
                 </div>
               </article>
-              {CAMPAIGNS.length > 1 && (
+              {PROMOS.length > 1 && (
                 <div className="campaign-grid">
-                  {CAMPAIGNS.slice(1).map((campaign) => (
+                  {PROMOS.slice(1).map((campaign) => (
                     <article className="campaign-archive-item" key={`${campaign.year}-${campaign.title}`}>
                       <img
                         src={campaign.image}
@@ -760,10 +758,10 @@ function App() {
             </>
           ) : (
             <div className="editorial-empty campaign-empty">
-              <span className="empty-index">CAMPAIGN / ARCHIVE</span>
-              <div className="campaign-empty-title">STORIES<br />TO COME.</div>
-              <p>Official campaign imagery and details will be added when REDBOX assets are available.</p>
-              <span className="empty-note">CAMPAIGN ASSETS · LOCAL FILES</span>
+              <span className="empty-index">PROMO / ARCHIVE</span>
+              <div className="campaign-empty-title">CERITA<br />SEGERA HADIR.</div>
+              <p>Foto dan informasi promo REDBOX akan ditampilkan di sini.</p>
+              <span className="empty-note">PROMO ASSETS · LOCAL FILES</span>
             </div>
           )}
         </section>
@@ -777,16 +775,14 @@ function App() {
           />
           <div className="campaign-overlay" />
           <div className="campaign-content">
-            <span className="section-label">05 / THE REDBOX PHILOSOPHY</span>
+            <span className="section-label">05 / FILOSOFI REDBOX</span>
             <h2 id="story-title">
-              NOT HERE TO FIT IN.<br />
-              <span>HERE TO BE</span><br />
-              YOURSELF.
+              TAK HARUS SAMA.<br />
+              <span>SAATNYA JADI</span><br />
+              DIRI SENDIRI.
             </h2>
             <p>
-              Established in {REDBOX.established}, REDBOX creates fashion for kids and teens.
-              We believe in individuality, confidence, creativity, and the freedom to express
-              yourself in everyday life.
+              Sejak {REDBOX.established}, REDBOX menghadirkan pakaian untuk anak dan remaja usia 9–17 tahun. Kami percaya setiap anak berhak tampil percaya diri, bebas berkreasi, dan menunjukkan jati dirinya.
             </p>
           </div>
           <span className="campaign-caption">{REDBOX.officialName} — SINCE {REDBOX.established}</span>
@@ -794,18 +790,18 @@ function App() {
 
         <section className="contact-section" id="contact" aria-labelledby="contact-title" data-reveal data-animation="fade-up">
           <div className="section-index">
-            <span>06 / CONTACT</span>
+            <span>06 / KONTAK</span>
             <span>WE&apos;RE HERE TO HELP</span>
           </div>
           <div className="contact-content">
             <div className="contact-intro">
-              <h2 id="contact-title">LET&apos;S <span>CONNECT.</span></h2>
+              <h2 id="contact-title">LET&apos;S <span>TERHUBUNG.</span></h2>
               <p>Have a question about REDBOX? We&apos;re here to help.</p>
-              <ShopLink className="shop-link" label="Visit REDBOX Official store on Shopee">
-                VISIT OUR STORE <span aria-hidden="true">↗</span>
+              <ShopLink className="shop-link" label="Kunjungi toko resmi REDBOX di Shopee">
+                KUNJUNGI TOKO KAMI <span aria-hidden="true">↗</span>
               </ShopLink>
             </div>
-            <div className="contact-links" aria-label="Official contact and social media">
+            <div className="contact-links" aria-label="Kontak dan media sosial resmi">
               {SOCIAL_LINKS.map((link) => (
                 <a
                   className="contact-link"
@@ -826,7 +822,7 @@ function App() {
               <ShopLink className="contact-link" label={`Shopee official store ${REDBOX.shopeeName}`}>
                 <span className="contact-link-icon shop-icon" aria-hidden="true">R</span>
                 <span className="contact-link-copy">
-                  <span>Shopee Official Store</span>
+                  <span>Toko Resmi Shopee</span>
                   <span>{REDBOX.shopeeName}</span>
                 </span>
                 <span className="contact-link-arrow" aria-hidden="true">↗</span>
@@ -842,20 +838,20 @@ function App() {
             <img src={LOGO_SRC} alt="" />
           </a>
           <div className="footer-brand-copy">
-            <p>Youth Fashion Brand</p>
+            <p>Merek Pakaian Anak & Remaja</p>
             <span>{REDBOX.officialName}</span>
             <span>EST. {REDBOX.established} · {REDBOX.country}</span>
           </div>
         </div>
 
-        <nav className="footer-nav" aria-label="Footer navigation">
-          <a href="#home">HOME</a>
-          <a href="#collection">COLLECTION</a>
-          <a href="#lookbook">LOOKBOOK</a>
-          <a href="#campaign">CAMPAIGN</a>
-          <a href="#about">ABOUT</a>
-          <a href="#contact">CONTACT</a>
-          <ShopLink className="footer-shop" label="Visit REDBOX Official Shopee store">SHOPEE ↗</ShopLink>
+        <nav className="footer-nav" aria-label="Menu bagian bawah">
+          <a href="#home">BERANDA</a>
+          <a href="#collection">KOLEKSI</a>
+          <a href="#lookbook">GALERI FOTO</a>
+          <a href="#campaign">PROMO</a>
+          <a href="#about">TENTANG</a>
+          <a href="#contact">KONTAK</a>
+          <ShopLink className="footer-shop" label="Kunjungi toko resmi REDBOX di Shopee">SHOPEE ↗</ShopLink>
         </nav>
 
         <nav className="footer-socials" aria-label="Official social media">
@@ -876,8 +872,8 @@ function App() {
 
         <div className="footer-bottom">
           <span>{REDBOX.officialName}</span>
-          <span>© {REDBOX.copyrightYear} {REDBOX.officialName}. ALL RIGHTS RESERVED.</span>
-          <a href="#home">BACK TO TOP ↑</a>
+          <span>© {REDBOX.copyrightYear} {REDBOX.officialName}. HAK CIPTA DILINDUNGI.</span>
+          <a href="#home">KEMBALI KE ATAS ↑</a>
         </div>
       </footer>
 
@@ -886,7 +882,7 @@ function App() {
           className="lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label="Lookbook image viewer"
+          aria-label="Tampilan foto galeri"
           onClick={(event) => {
             if (event.target === event.currentTarget) setLightboxIndex(null);
           }}
@@ -894,17 +890,17 @@ function App() {
           <button
             className="lightbox-close"
             type="button"
-            aria-label="Close image viewer"
+            aria-label="Tutup foto"
             ref={closeLightboxRef}
             onClick={() => setLightboxIndex(null)}
           >
             <span aria-hidden="true">×</span>
           </button>
-          {LOOKBOOK_ITEMS.length > 1 && (
+          {GALERI FOTO_ITEMS.length > 1 && (
             <button
               className="lightbox-control lightbox-previous"
               type="button"
-              aria-label="Previous lookbook image"
+              aria-label="Foto sebelumnya"
               onClick={() => moveLightbox(-1)}
             >
               <span aria-hidden="true">←</span>
@@ -914,14 +910,14 @@ function App() {
             <img src={currentLookbookItem.image} alt={currentLookbookItem.alt} />
             <p>{currentLookbookItem.caption}</p>
             <span className="lightbox-counter">
-              {String(lightboxIndex + 1).padStart(2, "0")} / {String(LOOKBOOK_ITEMS.length).padStart(2, "0")}
+              {String(lightboxIndex + 1).padStart(2, "0")} / {String(GALERI FOTO_ITEMS.length).padStart(2, "0")}
             </span>
           </div>
-          {LOOKBOOK_ITEMS.length > 1 && (
+          {GALERI FOTO_ITEMS.length > 1 && (
             <button
               className="lightbox-control lightbox-next"
               type="button"
-              aria-label="Next lookbook image"
+              aria-label="Foto berikutnya"
               onClick={() => moveLightbox(1)}
             >
               <span aria-hidden="true">→</span>
@@ -935,7 +931,7 @@ function App() {
         type="button"
         ref={backToTopRef}
         data-magnetic
-        aria-label="Back to top"
+        aria-label="Kembali ke atas"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         tabIndex={showBackToTop ? 0 : -1}
       >
