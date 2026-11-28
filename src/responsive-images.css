@@ -868,3 +868,71 @@ img {
 .intro {
   padding-top: clamp(48px, 6vw, 82px) !important;
 }
+
+
+/* REDBOX signature backdrop: subtle red technical grid / net over charcoal. */
+.hero {
+  background: #171516 !important;
+  isolation: isolate !important;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .72;
+  background-image:
+    linear-gradient(rgba(230, 42, 39, .20) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(230, 42, 39, .20) 1px, transparent 1px),
+    linear-gradient(rgba(230, 42, 39, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(230, 42, 39, .07) 1px, transparent 1px);
+  background-size: 54px 54px, 54px 54px, 13.5px 13.5px, 13.5px 13.5px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(ellipse at 52% 50%, #000 0%, rgba(0,0,0,.88) 48%, transparent 100%);
+  mask-image: radial-gradient(ellipse at 52% 50%, #000 0%, rgba(0,0,0,.88) 48%, transparent 100%);
+}
+
+.hero::after {
+  color: rgba(255, 48, 43, .055) !important;
+  z-index: 1 !important;
+}
+
+.hero-image {
+  z-index: 3 !important;
+}
+
+.hero-shade {
+  z-index: 2 !important;
+  background: linear-gradient(90deg,
+    rgba(23,21,22,.94) 0%,
+    rgba(23,21,22,.86) 35%,
+    rgba(23,21,22,.52) 58%,
+    rgba(23,21,22,.08) 100%) !important;
+}
+
+.hero-copy,
+.hero-topline,
+.hero-bottomline,
+.hero-stamp,
+.hero-scroll {
+  z-index: 4 !important;
+}
+
+@media (max-width: 600px) {
+  .hero::before {
+    opacity: .62;
+    background-size: 38px 38px, 38px 38px, 9.5px 9.5px, 9.5px 9.5px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, rgba(0,0,0,.82) 62%, transparent 100%);
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, rgba(0,0,0,.82) 62%, transparent 100%);
+  }
+
+  .hero-shade {
+    background: linear-gradient(180deg,
+      rgba(23,21,22,.05) 0%,
+      rgba(23,21,22,.18) 43%,
+      rgba(23,21,22,.94) 65%,
+      #171516 100%) !important;
+  }
+}
