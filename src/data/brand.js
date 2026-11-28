@@ -1,10 +1,10 @@
-const whatsappMessage = "Hi REDBOX! I would like to know more about your products.";
+const whatsappMessage = "Halo REDBOX, saya ingin mengetahui lebih lanjut tentang produk REDBOX.";
 
 export const REDBOX = {
   name: "REDBOX",
   officialName: "REDBOX OFFICIAL",
-  category: "Kids & Teens Clothing / Fashion",
-  audience: "Kids & Teens, ages 9–17",
+  category: "Pakaian anak dan remaja",
+  audience: "Anak dan remaja usia 9–17 tahun",
   established: 2021,
   country: "Indonesia",
   whatsapp: "6281324898585",
