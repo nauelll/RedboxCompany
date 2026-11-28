@@ -432,3 +432,106 @@ img {
   transform: none !important;
   clip-path: none !important;
 }
+
+
+/* Desktop: portrait campaign photo sits beside the hero message. */
+@media (min-width: 601px) {
+  .hero {
+    height: clamp(620px, 58vw, 790px) !important;
+    min-height: 620px !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    background: #242424 !important;
+  }
+
+  .hero-image {
+    inset: 50% 6% auto auto !important;
+    width: min(42%, 42vh) !important;
+    height: auto !important;
+    aspect-ratio: 3 / 4 !important;
+    max-height: 82% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: translateY(-50%) !important;
+    background: #242424;
+  }
+
+  .hero-shade {
+    background: linear-gradient(90deg, #242424 0%, rgba(36,36,36,.96) 43%, rgba(36,36,36,.12) 100%) !important;
+  }
+
+  .hero-copy {
+    top: 50% !important;
+    left: 8% !important;
+    right: 51% !important;
+    max-width: 620px !important;
+    transform: translateY(-48%) !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(72px, 8vw, 126px) !important;
+  }
+
+  .hero-stamp {
+    top: 12% !important;
+    right: 5% !important;
+  }
+
+  .hero-scroll {
+    right: 5.5% !important;
+  }
+}
+
+/* Mobile: keep the portrait photo above the copy, with both fully visible. */
+@media (max-width: 600px) {
+  .hero {
+    height: auto !important;
+    min-height: 790px !important;
+    aspect-ratio: auto !important;
+    padding-bottom: 0 !important;
+    background: #242424 !important;
+  }
+
+  .hero-image {
+    inset: 76px 50% auto auto !important;
+    width: auto !important;
+    height: 43svh !important;
+    max-height: 390px !important;
+    aspect-ratio: 3 / 4 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: translateX(50%) !important;
+    background: #242424;
+  }
+
+  .hero-shade {
+    background: linear-gradient(180deg, rgba(36,36,36,0) 0%, rgba(36,36,36,0) 44%, #242424 59%, #242424 100%) !important;
+  }
+
+  .hero-copy {
+    top: auto !important;
+    bottom: 130px !important;
+    left: 6% !important;
+    right: 6% !important;
+    max-width: none !important;
+    transform: none !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 15vw, 88px) !important;
+    letter-spacing: -2px !important;
+  }
+
+  .hero-kicker {
+    margin-bottom: 14px !important;
+    font-size: 9px !important;
+  }
+
+  .hero-stamp {
+    display: none !important;
+  }
+
+  .hero-scroll {
+    bottom: 34px !important;
+  }
+}
