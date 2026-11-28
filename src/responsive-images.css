@@ -33,7 +33,7 @@ img {
 .collection-photo {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   height: auto;
   overflow: hidden;
   background: #e8e6e1;
@@ -99,7 +99,7 @@ img {
 
 @media (min-width: 901px) {
   .collection-photo {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
   }
 
   .lookbook-image {
@@ -125,7 +125,7 @@ img {
   }
 
   .collection-photo {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
   }
 
   .lookbook-image,
@@ -159,7 +159,7 @@ img {
   }
 
   .collection-photo {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
     height: auto;
   }
 
