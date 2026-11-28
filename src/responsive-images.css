@@ -559,3 +559,197 @@ img {
     background: #2b2b2b !important;
   }
 }
+
+
+/* Premium editorial refinement: clearer balance, calmer spacing, stronger hierarchy. */
+@media (min-width: 901px) {
+  .announcement-bar {
+    min-height: 24px !important;
+    padding-inline: 5.5% !important;
+    color: rgba(255,255,255,.78) !important;
+    background: #171717 !important;
+    font-size: 8px !important;
+    letter-spacing: 1.15px !important;
+  }
+
+  .site-header {
+    height: 76px !important;
+    padding-inline: 5.5% !important;
+    background: #f7f6f3 !important;
+    box-shadow: 0 1px 0 rgba(20,20,20,.06) !important;
+  }
+
+  .brand-logo {
+    width: 78px !important;
+    height: 66px !important;
+  }
+
+  .main-nav {
+    gap: clamp(20px, 2.1vw, 34px) !important;
+  }
+
+  .main-nav a {
+    font-size: 10px !important;
+    letter-spacing: 1.05px !important;
+  }
+
+  .header-shop {
+    min-height: 46px !important;
+    padding-inline: 22px !important;
+  }
+}
+
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(75,75,75,.22), transparent 42%),
+    linear-gradient(115deg, #242424 0%, #202020 100%) !important;
+}
+
+.hero-topline,
+.hero-bottomline {
+  color: rgba(255,255,255,.76) !important;
+  letter-spacing: 1.25px !important;
+}
+
+.hero-copy {
+  max-width: 590px !important;
+}
+
+.hero-kicker {
+  margin-bottom: 22px !important;
+  color: rgba(255,255,255,.78) !important;
+  font-size: 10px !important;
+  letter-spacing: 1.8px !important;
+}
+
+.hero h1 {
+  letter-spacing: -0.045em !important;
+  line-height: .84 !important;
+}
+
+.hero-line-accent {
+  color: #e6322b !important;
+}
+
+.hero-link {
+  margin-top: 28px !important;
+  min-height: 42px !important;
+  gap: 34px !important;
+  border-bottom: 1px solid rgba(255,255,255,.48) !important;
+  color: #fff !important;
+  letter-spacing: 1.3px !important;
+}
+
+.hero-link:hover,
+.hero-link:focus-visible {
+  color: #ff514a !important;
+  border-color: #e6322b !important;
+}
+
+@media (min-width: 601px) {
+  .hero {
+    height: clamp(640px, 52vw, 710px) !important;
+    min-height: 640px !important;
+  }
+
+  .hero-image {
+    inset: 50% 8.5% auto auto !important;
+    width: min(36vw, 470px) !important;
+    height: auto !important;
+    max-height: 81% !important;
+    aspect-ratio: 3 / 4 !important;
+    padding: 9px !important;
+    border: 1px solid rgba(255,255,255,.5) !important;
+    outline: 1px solid rgba(255,255,255,.12) !important;
+    outline-offset: 7px !important;
+    box-shadow: 0 26px 64px rgba(0,0,0,.34) !important;
+    background: #292929 !important;
+    transform: translateY(-50%) !important;
+  }
+
+  .hero-shade {
+    background: linear-gradient(90deg,
+      rgba(31,31,31,.98) 0%,
+      rgba(31,31,31,.96) 40%,
+      rgba(31,31,31,.72) 58%,
+      rgba(31,31,31,.08) 100%) !important;
+  }
+
+  .hero-copy {
+    top: 50% !important;
+    left: 8% !important;
+    right: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(78px, 7.2vw, 116px) !important;
+  }
+
+  .hero-stamp {
+    top: 12% !important;
+    right: 6.5% !important;
+    width: 104px !important;
+  }
+
+  .hero-scroll {
+    right: 5.5% !important;
+    bottom: 62px !important;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .hero-copy {
+    left: 6% !important;
+    right: 48% !important;
+  }
+
+  .hero-image {
+    right: 6% !important;
+    width: min(40vw, 360px) !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(66px, 8vw, 86px) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 760px !important;
+    background:
+      radial-gradient(ellipse at 50% 26%, rgba(75,75,75,.2), transparent 45%),
+      #242424 !important;
+  }
+
+  .hero-image {
+    height: 42svh !important;
+    max-height: 370px !important;
+    padding: 7px !important;
+    border-color: rgba(255,255,255,.48) !important;
+    outline: 1px solid rgba(255,255,255,.12) !important;
+    outline-offset: 4px !important;
+    box-shadow: 0 18px 42px rgba(0,0,0,.3) !important;
+  }
+
+  .hero-copy {
+    bottom: 124px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 14.5vw, 82px) !important;
+    line-height: .88 !important;
+  }
+
+  .hero-link {
+    margin-top: 22px !important;
+  }
+
+  .hero-topline,
+  .hero-bottomline {
+    font-size: 7px !important;
+    letter-spacing: .9px !important;
+  }
+}
