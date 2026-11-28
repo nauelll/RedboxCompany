@@ -1,0 +1,213 @@
+/* Responsive image system: consistent crops on desktop, tablet and mobile. */
+img {
+  max-width: 100%;
+}
+
+.hero-image,
+.intro-visual img,
+.collection-photo img,
+.lookbook-image img,
+.featured-campaign > img,
+.campaign-archive-item > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image {
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.intro-visual {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.intro-visual img {
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.collection-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  overflow: hidden;
+  background: #e8e6e1;
+}
+
+.collection-photo img {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 650ms cubic-bezier(.2,.65,.25,1);
+}
+
+.lookbook-item {
+  min-width: 0;
+}
+
+.lookbook-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e8e6e1;
+}
+
+.lookbook-item.is-landscape .lookbook-image {
+  aspect-ratio: 16 / 10;
+}
+
+.lookbook-image img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.featured-campaign {
+  position: relative;
+  overflow: hidden;
+}
+
+.featured-campaign > img,
+.campaign-archive-item > img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.campaign-archive-item {
+  min-width: 0;
+}
+
+.lightbox-stage {
+  width: 100%;
+  min-width: 0;
+}
+
+.lightbox-stage img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 150px);
+  object-fit: contain;
+}
+
+@media (min-width: 901px) {
+  .collection-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .lookbook-image {
+    aspect-ratio: 4 / 5;
+  }
+
+  .lookbook-item.is-landscape .lookbook-image {
+    aspect-ratio: 16 / 10;
+  }
+
+  .featured-campaign {
+    min-height: clamp(480px, 54vw, 720px);
+  }
+
+  .campaign-archive-item {
+    min-height: clamp(340px, 34vw, 500px);
+  }
+}
+
+@media (max-width: 900px) {
+  .intro-visual {
+    height: clamp(260px, 52vw, 440px);
+  }
+
+  .collection-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .lookbook-image,
+  .lookbook-item.is-landscape .lookbook-image {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .featured-campaign {
+    min-height: clamp(420px, 68vw, 560px);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    height: min(78svh, 760px);
+    min-height: 500px;
+  }
+
+  .hero-image {
+    object-position: 60% center;
+    transform: scale(1.04);
+  }
+
+  .intro-visual {
+    height: clamp(220px, 72vw, 340px);
+  }
+
+  .collection-list {
+    gap: 26px;
+  }
+
+  .collection-photo {
+    aspect-ratio: 4 / 5;
+    height: auto;
+  }
+
+  .lookbook-grid {
+    align-items: stretch;
+  }
+
+  .lookbook-item,
+  .lookbook-item.is-landscape {
+    flex: 0 0 min(82vw, 360px);
+    min-width: 0;
+  }
+
+  .lookbook-image,
+  .lookbook-item.is-landscape .lookbook-image {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .featured-campaign {
+    min-height: clamp(390px, 118vw, 500px);
+  }
+
+  .campaign-archive-item {
+    min-height: clamp(320px, 92vw, 420px);
+  }
+
+  .lightbox {
+    padding: 64px 12px;
+  }
+
+  .lightbox-stage {
+    max-width: 100%;
+  }
+
+  .lightbox-stage img {
+    max-width: 100%;
+    max-height: calc(100svh - 142px);
+  }
+}
+
+@media (max-width: 380px) {
+  .hero {
+    min-height: 480px;
+  }
+
+  .lookbook-item,
+  .lookbook-item.is-landscape {
+    flex-basis: 84vw;
+  }
+}
