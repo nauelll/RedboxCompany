@@ -568,7 +568,7 @@ function App() {
               <span className="hero-line hero-line-accent">DIRIMU.</span>
             </h1>
             <a className="hero-link magnetic-button" href="#collection" ref={heroLinkRef} data-magnetic>
-                SHOP KOLEKSI <span aria-hidden="true">↗</span>
+                LIHAT KOLEKSI <span aria-hidden="true">↗</span>
             </a>
           </div>
 
@@ -616,7 +616,7 @@ function App() {
           <figure className="intro-visual">
             <img
               src="/assets/images/hero.jpg"
-              alt="REDBOX youth fashion editorial"
+              alt="Foto koleksi pakaian anak dan remaja REDBOX"
               loading="lazy"
               onError={hideMissingImage}
             />
@@ -630,7 +630,7 @@ function App() {
         <section className="collection" id="collection" aria-labelledby="collection-title" data-reveal data-animation="fade-left">
           <div className="collection-heading">
             <div>
-              <span className="section-label">02 / THE KOLEKSI</span>
+              <span className="section-label">02 / KOLEKSI</span>
               <h2 id="collection-title">PAKAIAN SEHARI-HARI.</h2>
             </div>
             <p>Pakaian nyaman untuk bergerak, bermain, beraktivitas, dan berekspresi.</p>
