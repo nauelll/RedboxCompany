@@ -13,7 +13,7 @@ export const CAMPAIGNS = [
     image: "/assets/images/campaign/campaign-01.jpg",
     imageAlt: "Tiga model mengenakan polo REDBOX di tepi pantai",
     year: "01",
-    title: "REDBOX KIDS",
-    description: "REDBOX campaign editorial.",
+    title: "REDBOX 12.12",
+    description: "REDBOX campaign Shopee",
   },
 ];
