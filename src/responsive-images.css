@@ -535,3 +535,27 @@ img {
     bottom: 34px !important;
   }
 }
+
+
+/* Subtle editorial frame around the portrait hero photo. */
+@media (min-width: 601px) {
+  .hero-image {
+    box-sizing: border-box !important;
+    padding: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.52) !important;
+    outline: 1px solid rgba(255, 255, 255, 0.16);
+    outline-offset: 7px;
+    box-shadow: 0 22px 58px rgba(0, 0, 0, 0.28);
+    background: #2b2b2b !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-image {
+    box-sizing: border-box !important;
+    padding: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.42) !important;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+    background: #2b2b2b !important;
+  }
+}
