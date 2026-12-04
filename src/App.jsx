@@ -579,6 +579,9 @@ function App() {
               <span className="hero-line">BEBAS JADI</span>
               <span className="hero-line hero-line-accent">DIRIMU.</span>
             </h1>
+            <p className="hero-description">
+              Koleksi pakaian anak dan remaja usia 9–17 tahun untuk bergerak nyaman, tampil percaya diri, dan mengekspresikan gaya sendiri.
+            </p>
             <a className="hero-link magnetic-button" href="#collection" ref={heroLinkRef} data-magnetic>
                 LIHAT KOLEKSI <span aria-hidden="true">↗</span>
             </a>
@@ -605,6 +608,25 @@ function App() {
           <div className="hero-bottomline">
             <span>REDBOX OFFICIAL</span>
             <span>{REDBOX.audience.toUpperCase()}</span>
+          </div>
+        </section>
+
+        <section className="brand-facts" aria-label="Fakta REDBOX">
+          <div className="brand-fact">
+            <span className="brand-fact-value">09–17</span>
+            <span className="brand-fact-label">USIA KAMI</span>
+          </div>
+          <div className="brand-fact">
+            <span className="brand-fact-value">2021</span>
+            <span className="brand-fact-label">ESTABLISHED</span>
+          </div>
+          <div className="brand-fact">
+            <span className="brand-fact-value">INDONESIA</span>
+            <span className="brand-fact-label">PROUDLY LOCAL</span>
+          </div>
+          <div className="brand-fact">
+            <span className="brand-fact-value">OFFICIAL</span>
+            <span className="brand-fact-label">SHOPEE & TIKTOK SHOP</span>
           </div>
         </section>
 
