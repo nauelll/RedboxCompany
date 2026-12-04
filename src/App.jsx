@@ -639,8 +639,8 @@ function App() {
             <span className="brand-fact-label">ESTABLISHED</span>
           </div>
           <div className="brand-fact">
-            <span className="brand-fact-value">INDONESIA</span>
-            <span className="brand-fact-label">PROUDLY LOCAL</span>
+            <span className="brand-fact-value">BANDUNG</span>
+            <span className="brand-fact-label">INDONESIA · PROUDLY LOCAL</span>
           </div>
           <div className="brand-fact">
             <span className="brand-fact-value">OFFICIAL</span>
