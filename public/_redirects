@@ -1,0 +1,8 @@
+# Legacy REDBOX URLs: consolidate old pages into the current canonical one-page website.
+# Keep the current site as the only indexable page.
+/blog-list /#campaign 301
+/id/redbox-fashion-anak-and-remaja-berkualitas-indonesia /#about 301
+/faq-redbox-or-ukuran-pengiriman-pembayaran-and-retur /#contact 301
+/faq-redbox-or-pertanyaan-umum-seputar-fashion-anak-and-remaja /#contact 301
+/hubungi-redbox-or-kontak-resmi-fashion-anak-and-remaja-indonesia /#contact 301
+/en/cara-memilih-kaos-yang-nyaman-dan-berkualitas-untuk-dipakai-sehari-hari /#collection 301
