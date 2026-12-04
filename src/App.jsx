@@ -465,9 +465,21 @@ function App() {
         </div>
       )}
 
-      <div className="announcement-bar">
-        <span>BEBAS JADI DIRIMU.</span>
-        <span>PAKAIAN ANAK & REMAJA · SEJAK {REDBOX.established}</span>
+      <div className="announcement-bar" role="region" aria-label="Informasi resmi REDBOX">
+        <div className="announcement-track">
+          <div className="announcement-group">
+            <span className="announcement-brand">REDBOX OFFICIAL</span>
+            <span>FASHION ANAK & REMAJA USIA 9–17 TAHUN</span>
+            <span className="announcement-credit">© NAUELL TECH DEVELOPMENT WEB</span>
+            <span className="announcement-separator" aria-hidden="true">✦</span>
+          </div>
+          <div className="announcement-group" aria-hidden="true">
+            <span className="announcement-brand">REDBOX OFFICIAL</span>
+            <span>FASHION ANAK & REMAJA USIA 9–17 TAHUN</span>
+            <span className="announcement-credit">© NAUELL TECH DEVELOPMENT WEB</span>
+            <span className="announcement-separator">✦</span>
+          </div>
+        </div>
       </div>
 
       <header className={`site-header ${headerScrolled ? "is-scrolled" : ""}`}>
