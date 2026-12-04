@@ -2711,3 +2711,257 @@ button {
     letter-spacing: .9px;
   }
 }
+
+
+/* REDBOX brand values and customer information sections */
+.why-section,
+.faq-section {
+  padding: 112px 5.5%;
+}
+
+.why-section {
+  color: #fff;
+  background: #171717;
+}
+
+.why-section .section-index {
+  color: rgba(255,255,255,.6);
+}
+
+.why-heading {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: end;
+  gap: 50px;
+  margin: 56px 0 54px;
+}
+
+.why-heading h2,
+.faq-intro h2 {
+  margin: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(66px, 9vw, 126px);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: .82;
+}
+
+.why-heading h2 span,
+.faq-intro h2 span {
+  color: var(--red);
+}
+
+.why-heading > p {
+  max-width: 430px;
+  margin: 0 0 5px auto;
+  color: rgba(255,255,255,.7);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(255,255,255,.24);
+  border-bottom: 1px solid rgba(255,255,255,.24);
+}
+
+.why-card {
+  position: relative;
+  min-height: 230px;
+  padding: 26px 28px 30px 0;
+  border-right: 1px solid rgba(255,255,255,.2);
+}
+
+.why-card + .why-card {
+  padding-left: 28px;
+}
+
+.why-card:last-child {
+  border-right: 0;
+}
+
+.why-number {
+  color: rgba(255,255,255,.48);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.why-mark {
+  display: block;
+  margin: 18px 0 20px;
+  color: var(--red);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.why-card h3 {
+  margin: 0 0 12px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 25px;
+  letter-spacing: .3px;
+}
+
+.why-card p {
+  max-width: 300px;
+  margin: 0;
+  color: rgba(255,255,255,.66);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.faq-section {
+  background: #f3f1ec;
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 9%;
+  margin-top: 58px;
+}
+
+.faq-intro h2 {
+  margin-top: 25px;
+  font-size: clamp(60px, 7vw, 96px);
+}
+
+.faq-intro > p {
+  max-width: 360px;
+  margin: 26px 0;
+  color: #626262;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.faq-list {
+  border-top: 1px solid rgba(20,20,20,.28);
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(20,20,20,.2);
+}
+
+.faq-item summary {
+  position: relative;
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 42px 20px 0;
+  color: #171717;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .15px;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 4px;
+  color: var(--red);
+  font-size: 24px;
+  font-weight: 400;
+  transition: transform 180ms ease;
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq-item p {
+  max-width: 620px;
+  margin: -2px 42px 22px 0;
+  color: #626262;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .why-section,
+  .faq-section {
+    padding: 82px 5.5%;
+  }
+
+  .why-heading,
+  .faq-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 42px;
+  }
+
+  .why-heading {
+    margin-bottom: 36px;
+  }
+
+  .why-heading h2 {
+    font-size: clamp(64px, 17vw, 92px);
+  }
+
+  .why-heading > p {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-card,
+  .why-card + .why-card {
+    min-height: 0;
+    padding: 22px 0 26px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+  }
+
+  .why-card:last-child {
+    border-bottom: 0;
+  }
+
+  .why-mark {
+    margin: 12px 0;
+    font-size: 30px;
+  }
+
+  .why-card h3 {
+    font-size: 23px;
+  }
+
+  .faq-layout {
+    gap: 36px;
+  }
+
+  .faq-intro h2 {
+    font-size: clamp(60px, 17vw, 86px);
+  }
+
+  .faq-intro > p {
+    margin: 20px 0;
+    font-size: 12px;
+  }
+
+  .faq-item summary {
+    min-height: 66px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item summary::after {
+    transition: none;
+  }
+}
