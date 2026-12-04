@@ -547,7 +547,8 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: end;
-  margin-bottom: 44px;
+  max-width: 1440px;
+  margin: 0 auto 44px;
 }
 
 .collection-heading h2 {
@@ -566,29 +567,33 @@ button {
 
 .collection-list {
   display: grid;
+  max-width: 1440px;
+  margin-inline: auto;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 18px;
+  column-gap: 24px;
+  row-gap: 54px;
   align-items: start;
 }
 
 .collection-item {
   grid-column: span 2;
   display: block;
+  min-width: 0;
 }
 
 .collection-item:nth-child(4) {
   grid-column: 2 / span 2;
-  margin-top: 28px;
+  margin-top: 0;
 }
 
 .collection-item:nth-child(5) {
   grid-column: 4 / span 2;
-  margin-top: 28px;
+  margin-top: 0;
 }
 
 .collection-photo {
   position: relative;
-  height: 410px;
+  height: clamp(340px, 31vw, 460px);
   background:
     linear-gradient(135deg, #e6e5e1 0 48%, #d8d7d2 48% 52%, #e6e5e1 52%);
   overflow: hidden;
