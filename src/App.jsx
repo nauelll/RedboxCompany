@@ -6,6 +6,21 @@ import { CAMPAIGNS, LOOKBOOK_ITEMS } from "./data/editorial.js";
 
 const LOGO_SRC = "/assets/logo/logo-lockup.png";
 
+const SIZE_GUIDES = [
+  { title: "T-SHIRT ANAK TANGGUNG", columns: ["Size", "Usia", "BB (kg)", "LD", "PJB"], rows: [["M","9–11 th","33–38","44","57"],["L","11–13 th","38–43","46","61"],["XL","13–15 th","43–48","48","65"],["XXL","15–17 th","48–53","50","69"]] },
+  { title: "T-SHIRT ANAK TANGGUNG SEMI OVERSIZE", columns: ["Size", "Usia", "BB (kg)", "LD", "PJB"], rows: [["M","9–11 th","33–38","46","57"],["L","11–13 th","38–43","48","61"],["XL","13–15 th","43–48","50","65"],["XXL","15–17 th","48–53","52","69"]] },
+  { title: "T-SHIRT TANGAN PANJANG", columns: ["Size", "Usia", "BB (kg)", "LD", "PJB", "PJT"], rows: [["M","9–11 th","33–38","44","57","53"],["L","11–13 th","38–43","46","61","55"],["XL","13–15 th","43–48","48","65","57"],["XXL","15–17 th","48–53","50","69","59"]] },
+  { title: "KEMEJA ANAK TANGGUNG", columns: ["Size", "Usia", "BB (kg)", "LD", "PJB", "PJT"], rows: [["M","9–11 th","33–38","44","57","53"],["L","11–13 th","38–43","46","61","55"],["XL","13–15 th","43–48","48","65","57"],["XXL","15–17 th","48–53","50","69","59"]] },
+  { title: "SWEATER HOODIE", columns: ["Size", "Usia", "BB (kg)", "LD", "PJB", "PJT"], rows: [["M","9–11 th","33–38","46","58","51"],["L","11–13 th","38–43","48","60","53"],["XL","13–15 th","43–48","50","63","55"],["XXL","15–17 th","48–53","52","66","58"]] },
+  { title: "JACKET", columns: ["Size", "Usia", "BB (kg)", "LD", "PJB", "PJT"], rows: [["M","9–11 th","33–38","48","58","49"],["L","11–13 th","38–43","50","61","52"],["XL","13–15 th","43–48","53","65","56"],["XXL","15–17 th","48–53","56","68","58"]] },
+  { title: "CELANA PANJANG", columns: ["Size", "Usia", "BB (kg)", "LK", "LP", "PJ"], rows: [["M","9–11 th","33–38","64","26","80"],["L","11–13 th","38–43","66","27","84"],["XL","13–15 th","43–48","68","28","88"],["XXL","15–17 th","48–53","70","29","92"]] },
+  { title: "CELANA PENDEK", columns: ["Size", "Usia", "BB (kg)", "LK", "LP", "PJ"], rows: [["M","9–11 th","33–38","64","26","43"],["L","11–13 th","38–43","66","27","44"],["XL","13–15 th","43–48","68","28","45"],["XXL","15–17 th","48–53","70","29","47"]] },
+  { title: "CELANA SPORT PANJANG", columns: ["Size", "Usia", "BB (kg)", "LK", "LP", "PJ", "LB"], rows: [["M","9–11 th","–","60","22","92","26"],["L","11–13 th","–","62","23","94","28"],["XL","13–15 th","–","64","24","96","30"],["XXL","15–17 th","–","66","25","98","32"]] },
+  { title: "CELANA SPORT PENDEK", columns: ["Size", "Usia", "BB (kg)", "LK", "LP", "PJ"], rows: [["M","9–11 th","–","60","48","52"],["L","11–13 th","–","62","50","54"],["XL","13–15 th","–","62","50","54"],["XXL","15–17 th","–","66","54","58"]] },
+  { title: "CELANA JEANS", columns: ["Size", "Usia", "BB (kg)", "LP (Pinggang)", "PJ"], rows: [["M","9–11 th","33–38","70","90"],["L","11–13 th","38–43","72","92"],["XL","13–15 th","43–48","74","94"],["XXL","15–17 th","48–53","76","96"]] },
+];
+
+
 const collections = [
   {
     number: "01",
@@ -183,7 +198,7 @@ function App() {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return undefined;
 
-    const sections = ["home", "collection", "lookbook", "campaign", "story", "about", "why-redbox", "faq", "contact"]
+    const sections = ["home", "collection", "size-guide", "lookbook", "campaign", "story", "about", "why-redbox", "faq", "contact"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
@@ -511,6 +526,7 @@ function App() {
           {[
             ["home", "BERANDA"],
             ["collection", "KOLEKSI"],
+            ["size-guide", "SIZE GUIDE"],
             ["lookbook", "GALERI FOTO"],
             ["campaign", "PROMO"],
             ["about", "TENTANG"],
@@ -718,6 +734,43 @@ function App() {
           </div>
         </section>
 
+
+        <section className="size-guide-section" id="size-guide" aria-labelledby="size-guide-title" data-reveal data-animation="fade-up">
+          <div className="section-index">
+            <span>03 / SIZE GUIDE</span>
+            <span>PANDUAN UKURAN REDBOX</span>
+          </div>
+          <div className="size-guide-heading">
+            <div>
+              <span className="section-label">FIND YOUR FIT</span>
+              <h2 id="size-guide-title">SIZE <span>GUIDE.</span></h2>
+            </div>
+            <p>Panduan ukuran pakaian anak dan remaja REDBOX. Gunakan tabel sesuai jenis produk sebelum menentukan ukuran.</p>
+          </div>
+          <div className="size-guide-grid">
+            {SIZE_GUIDES.map((guide) => (
+              <article className="size-guide-card" key={guide.title}>
+                <h3>{guide.title}</h3>
+                <div className="size-table-wrap">
+                  <table className="size-table">
+                    <thead><tr>{guide.columns.map((column) => <th key={column}>{column}</th>)}</tr></thead>
+                    <tbody>{guide.rows.map((row) => (
+                      <tr key={row[0]}>{row.map((value, index) => <td key={index}>{value}</td>)}</tr>
+                    ))}</tbody>
+                  </table>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="size-guide-notes">
+            <p><strong>Keterangan ukuran:</strong> Semua ukuran dalam cm, kecuali BB dalam kg. Toleransi ukuran ±2 cm.</p>
+            <p><strong>LD</strong> = Lebar Dada · <strong>PJB</strong> = Panjang Badan · <strong>PJT</strong> = Panjang Tangan</p>
+            <p><strong>LK</strong> = Lingkar Karet (saat karet ditarik normal) · <strong>LP</strong> = Lebar Paha · <strong>PJ</strong> = Panjang · <strong>LB</strong> = Lingkar Bawah</p>
+            <p>Khusus Jeans: LP berarti Lingkar Pinggang (saat celana ditarik normal). Chart Celana Sport tidak mencantumkan BB.</p>
+            <p>Usia dan berat badan merupakan perkiraan. Untuk bantuan memilih ukuran, silakan <a href={REDBOX.whatsappUrl} target="_blank" rel="noopener noreferrer">hubungi REDBOX melalui WhatsApp ↗</a>.</p>
+          </div>
+        </section>
+
         <section className="lookbook-section" id="lookbook" aria-labelledby="lookbook-title" data-reveal data-animation="fade-up">
           <div className="editorial-section-heading">
             <div>
@@ -896,7 +949,7 @@ function App() {
               </details>
               <details className="faq-item">
                 <summary>Bagaimana cara memilih ukuran yang tepat?</summary>
-                <p>Periksa panduan ukuran pada halaman produk yang ingin dibeli. Jika membutuhkan bantuan, hubungi tim REDBOX melalui WhatsApp sebelum melakukan pemesanan.</p>
+                <p>Lihat Size Guide di website ini untuk membandingkan ukuran setiap jenis produk. Jika masih ragu, hubungi tim REDBOX melalui WhatsApp sebelum melakukan pemesanan.</p>
               </details>
               <details className="faq-item">
                 <summary>Bagaimana cara mengetahui bahan dan detail produk?</summary>
