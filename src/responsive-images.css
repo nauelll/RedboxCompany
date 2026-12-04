@@ -1110,12 +1110,23 @@ img {
   }
 
   .collection-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: clamp(18px, 2vw, 30px);
+    row-gap: clamp(32px, 3vw, 48px);
   }
 
-  .collection-item:last-child {
-    grid-column: auto;
+  .collection-item {
+    grid-column: span 2;
     width: 100%;
+    min-width: 0;
+  }
+
+  .collection-item:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .collection-item:nth-child(5) {
+    grid-column: 4 / span 2;
   }
 
   .lookbook-grid,
@@ -1126,6 +1137,14 @@ img {
 
   .lookbook-item:nth-child(3n + 2) {
     margin-top: 34px;
+  }
+
+  .lookbook-item:only-child {
+    grid-column: 2;
+    width: 100%;
+    max-width: 480px;
+    justify-self: center;
+    margin-top: 0;
   }
 }
 
