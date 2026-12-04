@@ -1538,3 +1538,74 @@ img {
     font-size: clamp(40px, 11.2vw, 46px) !important;
   }
 }
+
+
+/* Brand story: valid image asset, clean mobile image-to-copy transition. */
+.campaign > img {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .campaign {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden !important;
+  }
+
+  .campaign > img {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 440px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    aspect-ratio: 4 / 3 !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    background: #202020 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .campaign-content {
+    width: 100% !important;
+    padding: 44px 6% 42px !important;
+    margin: 0 !important;
+  }
+
+  .campaign-content .section-label {
+    display: block;
+    margin: 0 0 34px !important;
+    font-size: 9px !important;
+    letter-spacing: 1.6px !important;
+  }
+
+  .campaign h2 {
+    max-width: 100% !important;
+    margin: 0 0 26px !important;
+    font-size: clamp(44px, 12vw, 66px) !important;
+    line-height: .94 !important;
+    letter-spacing: -1.1px !important;
+    overflow-wrap: normal !important;
+  }
+
+  .campaign-content > p {
+    max-width: 100% !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.75 !important;
+  }
+
+  .campaign-caption {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 6% 36px !important;
+    font-size: 8px !important;
+    letter-spacing: 1.3px !important;
+    line-height: 1.5 !important;
+  }
+}
