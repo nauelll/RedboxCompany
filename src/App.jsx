@@ -183,7 +183,7 @@ function App() {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return undefined;
 
-    const sections = ["home", "collection", "lookbook", "campaign", "story", "about", "contact"]
+    const sections = ["home", "collection", "lookbook", "campaign", "story", "about", "why-redbox", "faq", "contact"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
@@ -514,6 +514,8 @@ function App() {
             ["lookbook", "GALERI FOTO"],
             ["campaign", "PROMO"],
             ["about", "TENTANG"],
+            ["why-redbox", "WHY REDBOX"],
+            ["faq", "FAQ"],
             ["contact", "KONTAK"],
           ].map(([id, label]) => (
             <a
@@ -838,9 +840,79 @@ function App() {
           <span className="campaign-caption">{REDBOX.officialName} — SINCE {REDBOX.established}</span>
         </section>
 
+        <section className="why-section" id="why-redbox" aria-labelledby="why-title" data-reveal data-animation="fade-up">
+          <div className="section-index">
+            <span>06 / WHY REDBOX</span>
+            <span>OUR BRAND PROMISE</span>
+          </div>
+          <div className="why-heading">
+            <h2 id="why-title">MADE FOR<br /><span>YOUR MOMENT.</span></h2>
+            <p>Setiap anak dan remaja punya karakter, aktivitas, dan cara berekspresi yang berbeda. REDBOX hadir untuk menemani setiap momen dengan pilihan gaya yang terasa seperti diri sendiri.</p>
+          </div>
+          <div className="why-grid">
+            <article className="why-card">
+              <span className="why-number">01</span>
+              <span className="why-mark">✳</span>
+              <h3>EXPRESS YOURSELF</h3>
+              <p>Gaya adalah cara setiap orang menunjukkan karakter dan kreativitasnya.</p>
+            </article>
+            <article className="why-card">
+              <span className="why-number">02</span>
+              <span className="why-mark">↗</span>
+              <h3>READY TO MOVE</h3>
+              <p>Pilihan pakaian untuk menemani aktivitas dan keseharian anak serta remaja.</p>
+            </article>
+            <article className="why-card">
+              <span className="why-number">03</span>
+              <span className="why-mark">R.</span>
+              <h3>DETAIL MATTERS</h3>
+              <p>REDBOX memperhatikan pilihan bahan, jahitan, dan detail dalam produk.</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="faq-section" id="faq" aria-labelledby="faq-title" data-reveal data-animation="fade-up">
+          <div className="section-index">
+            <span>07 / INFORMATION</span>
+            <span>HELP & SHOPPING GUIDE</span>
+          </div>
+          <div className="faq-layout">
+            <div className="faq-intro">
+              <span className="section-label">GOOD TO KNOW</span>
+              <h2 id="faq-title">PUNYA<br /><span>PERTANYAAN?</span></h2>
+              <p>Temukan informasi dasar sebelum memilih koleksi REDBOX. Untuk detail produk tertentu, silakan cek informasi pada halaman produk atau hubungi kami.</p>
+              <a className="text-link" href={REDBOX.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                TANYA VIA WHATSAPP <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div className="faq-list">
+              <details className="faq-item">
+                <summary>REDBOX untuk usia berapa?</summary>
+                <p>REDBOX menghadirkan pakaian untuk anak dan remaja usia 9–17 tahun.</p>
+              </details>
+              <details className="faq-item">
+                <summary>Di mana saya bisa melihat dan membeli produk?</summary>
+                <p>Kunjungi kanal resmi REDBOX di Shopee dan TikTok Shop melalui tautan yang tersedia di website ini.</p>
+              </details>
+              <details className="faq-item">
+                <summary>Bagaimana cara memilih ukuran yang tepat?</summary>
+                <p>Periksa panduan ukuran pada halaman produk yang ingin dibeli. Jika membutuhkan bantuan, hubungi tim REDBOX melalui WhatsApp sebelum melakukan pemesanan.</p>
+              </details>
+              <details className="faq-item">
+                <summary>Bagaimana cara mengetahui bahan dan detail produk?</summary>
+                <p>Informasi bahan, warna, dan detail setiap produk mengikuti keterangan pada halaman produk terkait. Hubungi REDBOX jika ada informasi yang belum jelas.</p>
+              </details>
+              <details className="faq-item">
+                <summary>Bagaimana informasi pembayaran, pengiriman, dan retur?</summary>
+                <p>Informasi pembayaran, pengiriman, serta ketentuan pengembalian mengikuti kebijakan dan informasi yang ditampilkan pada kanal marketplace tempat transaksi dilakukan.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
         <section className="contact-section" id="contact" aria-labelledby="contact-title" data-reveal data-animation="fade-up">
           <div className="section-index">
-            <span>06 / KONTAK</span>
+            <span>08 / KONTAK</span>
             <span>WE&apos;RE HERE TO HELP</span>
           </div>
           <div className="contact-content">
@@ -900,6 +972,8 @@ function App() {
           <a href="#lookbook">GALERI FOTO</a>
           <a href="#campaign">PROMO</a>
           <a href="#about">TENTANG</a>
+          <a href="#why-redbox">WHY REDBOX</a>
+          <a href="#faq">FAQ</a>
           <a href="#contact">KONTAK</a>
           <ShopLink className="footer-shop" label="Kunjungi toko resmi REDBOX di Shopee">SHOPEE ↗</ShopLink>
         </nav>
