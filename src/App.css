@@ -2607,10 +2607,10 @@ button {
 
 
 /* Editorial + commerce content additions */
-.hero-description {
+.hero .hero-copy .hero-description {
   max-width: 470px;
   margin-top: 22px;
-  color: #292522;
+  color: #292522 !important;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.8;
