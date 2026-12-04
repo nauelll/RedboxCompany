@@ -768,7 +768,7 @@ function App() {
 
         <section className="campaign" id="story" aria-labelledby="story-title" data-reveal data-animation="clip">
           <img
-            src="/assets/images/about.jpg"
+            src="/assets/images/lookbook/look-01.jpg"
             alt="REDBOX brand story"
             loading="lazy"
             onError={hideMissingImage}
