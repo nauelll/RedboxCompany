@@ -638,12 +638,7 @@ function App() {
 
           <div className="collection-list">
             {collections.map((item) => (
-              <ShopLink
-                className="collection-item"
-                label={`Lihat ${item.name} di toko resmi REDBOX di Shopee`}
-                cursorLabel="LIHAT"
-                key={item.number}
-              >
+              <article className="collection-item" key={item.number}>
                 <div className="collection-photo">
                   <img
                     src={item.image}
@@ -659,9 +654,30 @@ function App() {
                     <h3>{item.name}</h3>
                     <p>{item.description}</p>
                   </div>
-                  <span>BELI SEKARANG ↗</span>
                 </div>
-              </ShopLink>
+                <div className="collection-buy-links" aria-label={`Beli atau kunjungi REDBOX untuk ${item.name}`}>
+                  <a
+                    className="marketplace-link marketplace-shopee"
+                    href={REDBOX.shopee}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Beli ${item.name} di Shopee REDBOX`}
+                  >
+                    <img src="https://cdn.simpleicons.org/shopee/FFFFFF" alt="" loading="lazy" />
+                    <span>Shopee</span>
+                  </a>
+                  <a
+                    className="marketplace-link marketplace-tiktok"
+                    href={REDBOX.tiktok}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Kunjungi TikTok REDBOX untuk ${item.name}`}
+                  >
+                    <img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="" loading="lazy" />
+                    <span>TikTok</span>
+                  </a>
+                </div>
+              </article>
             ))}
           </div>
         </section>
