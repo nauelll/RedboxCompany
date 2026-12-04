@@ -2496,3 +2496,111 @@ button {
     display: none;
   }
 }
+
+
+/* Marquee correction: keep the announcement in one clean horizontal line. */
+.announcement-bar {
+  position: relative;
+  display: block !important;
+  width: 100%;
+  height: 32px !important;
+  min-height: 32px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+}
+
+.announcement-track {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  height: 100%;
+  align-items: center !important;
+  animation: redbox-marquee 42s linear infinite !important;
+}
+
+.announcement-group {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-flow: row nowrap !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  height: 100%;
+  align-items: center !important;
+  gap: 22px !important;
+  padding: 0 22px 0 0 !important;
+  white-space: nowrap !important;
+}
+
+.announcement-group > span,
+.announcement-group .announcement-brand,
+.announcement-group .announcement-credit,
+.announcement-group .announcement-separator {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+}
+
+.announcement-group > span {
+  font-size: 8px !important;
+  letter-spacing: 1.05px !important;
+}
+
+.announcement-group .announcement-brand {
+  color: #fff !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.6px !important;
+}
+
+.announcement-group .announcement-credit {
+  color: rgba(255,255,255,.68) !important;
+  font-size: 7px !important;
+  letter-spacing: .9px !important;
+}
+
+.announcement-group .announcement-separator {
+  color: #e51b2b !important;
+  font-size: 11px !important;
+}
+
+@media (max-width: 600px) {
+  .announcement-bar {
+    height: 30px !important;
+    min-height: 30px !important;
+  }
+
+  .announcement-track {
+    animation-duration: 38s !important;
+  }
+
+  .announcement-group {
+    gap: 18px !important;
+    padding-right: 18px !important;
+  }
+
+  .announcement-group > span {
+    font-size: 7px !important;
+    letter-spacing: .75px !important;
+  }
+
+  .announcement-group .announcement-brand {
+    letter-spacing: 1.1px !important;
+  }
+
+  .announcement-group .announcement-credit {
+    font-size: 6px !important;
+    letter-spacing: .65px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-track {
+    animation: none !important;
+  }
+}
