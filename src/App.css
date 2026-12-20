@@ -189,3 +189,83 @@ footer>a:last-child{color:#fff}
 
 
 /* Hero brand mark replaces the headline */
+
+
+/* BOTTOM SECTIONS — CLEAN EDITORIAL FINISH */
+.faq.section{
+  grid-template-columns:minmax(260px,.82fr) minmax(0,1.18fr);
+  align-items:start;
+  gap:clamp(42px,7vw,110px);
+  padding-top:112px;
+  padding-bottom:112px;
+}
+.faq>div:first-child{max-width:440px}
+.faq-list{min-width:0}
+.faq-item button{gap:24px;line-height:1.5}
+.faq-item button b{flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;border:1px solid #e5232d35;border-radius:50%;font-size:17px}
+.faq-item p{max-width:560px;line-height:1.95}
+.contact{
+  grid-template-columns:minmax(0,1fr) minmax(320px,.82fr);
+  align-items:center;
+  gap:clamp(48px,8vw,120px);
+  padding-top:108px;
+  padding-bottom:108px;
+}
+.contact>div:first-child{max-width:560px}
+.contact h2{line-height:.94}
+.contact>div:first-child>p:not(.eyebrow){max-width:390px}
+.contact .red-button{margin-top:5px}
+.socials{width:100%;align-self:center;border-top:1px solid #ffffff66}
+.socials a{
+  min-height:66px;
+  grid-template-columns:minmax(90px,.75fr) minmax(0,1.2fr) 24px;
+  gap:16px;
+  transition:padding .22s,background .22s;
+}
+.socials a:hover{padding-left:10px;padding-right:8px;background:#ffffff0c}
+.socials span{color:#ffe0e1}
+.socials b{overflow-wrap:anywhere}
+.socials i{font-size:17px}
+footer{
+  min-height:118px;
+  display:grid;
+  grid-template-columns:1fr 1.4fr 1fr auto;
+  align-items:center;
+  gap:26px;
+  padding:28px 7%;
+}
+footer>a:first-child{display:flex;align-items:center}
+footer img{width:128px;max-height:44px}
+footer span{max-width:260px;line-height:1.9;color:#bdbdbd}
+footer small{line-height:1.8;color:#858585}
+footer>a:last-child{justify-self:end;white-space:nowrap;padding-bottom:6px;border-bottom:1px solid #ffffff55;transition:color .2s,border-color .2s}
+footer>a:last-child:hover{color:#ff5960;border-color:#ff5960}
+@media(max-width:900px){
+  .faq.section{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:38px;padding-top:88px;padding-bottom:88px}
+  .contact{grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:38px;padding-top:86px;padding-bottom:86px}
+  footer{grid-template-columns:1fr 1.2fr;gap:18px 28px}
+  footer>a:last-child{justify-self:end}
+}
+@media(max-width:640px){
+  .faq.section{display:grid;grid-template-columns:1fr;gap:28px;padding:72px 7%}
+  .faq h2{font-size:clamp(43px,12vw,56px)}
+  .faq-item button{padding:19px 0;font-size:12px}
+  .faq-item p{margin-right:12px;font-size:11px}
+  .contact{grid-template-columns:1fr;gap:42px;padding:72px 7%}
+  .contact h2{font-size:clamp(52px,14vw,66px)}
+  .contact>div:first-child>p:not(.eyebrow){font-size:12px}
+  .socials a{min-height:60px;grid-template-columns:minmax(84px,.8fr) minmax(0,1.2fr) 20px;gap:10px;padding:16px 0}
+  .socials span{font-size:9px}
+  .socials b{font-size:11px}
+  footer{
+    min-height:0;
+    grid-template-columns:1fr auto;
+    gap:16px 12px;
+    padding:26px 7% 30px;
+  }
+  footer>a:first-child{grid-column:1/-1}
+  footer img{width:122px}
+  footer span{grid-column:1/-1;grid-row:auto;max-width:290px;font-size:8px}
+  footer small{grid-column:1/2;grid-row:auto;font-size:7px;line-height:1.7}
+  footer>a:last-child{grid-column:2/3;grid-row:auto;font-size:7px}
+}
