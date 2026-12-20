@@ -72,3 +72,100 @@ main{display:block;width:100%;overflow:clip}
   .story-values{flex-wrap:wrap}
   .site-footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
+
+
+/* Header + hero composition refinement */
+.site-header{
+  height:78px;
+  min-height:78px;
+  padding-inline:clamp(22px,6vw,92px);
+  gap:28px;
+}
+.brand-mark{
+  display:flex;
+  align-items:center;
+  flex:0 0 auto;
+  width:104px;
+  height:100%;
+  overflow:visible;
+}
+.brand-mark img{
+  display:block;
+  width:104px;
+  height:auto;
+  max-height:74px;
+  object-fit:contain;
+  object-position:left center;
+}
+.site-header.is-scrolled{
+  height:66px;
+  min-height:66px;
+}
+.site-header.is-scrolled .brand-mark img{
+  width:86px;
+  max-height:60px;
+}
+.main-nav{
+  flex:1 1 auto;
+  justify-content:flex-end;
+  min-width:0;
+}
+.main-nav>a{
+  white-space:nowrap;
+}
+.hero{
+  min-height:650px;
+  height:min(740px,calc(100svh - 106px));
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  column-gap:clamp(24px,4vw,64px);
+  padding-top:38px;
+  padding-bottom:58px;
+}
+.hero-copy{
+  position:relative;
+  z-index:2;
+  align-self:center;
+}
+.hero h1{
+  font-size:clamp(64px,7.5vw,108px);
+  line-height:.91;
+  margin:28px 0 30px;
+}
+.hero-description{
+  max-width:390px;
+}
+.hero-art{
+  height:min(520px,68vh);
+  min-height:390px;
+  width:100%;
+  max-width:590px;
+  justify-self:center;
+  transform:translateY(-8px);
+}
+.hero-image-card{
+  width:min(66%,370px);
+  height:80%;
+  max-height:440px;
+}
+.label-top{right:4%}
+.label-bottom{left:5%;bottom:7%}
+.hero-vertical{right:1%}
+@media(max-width:900px){
+  .site-header{padding-inline:24px;gap:18px}
+  .brand-mark,.brand-mark img{width:86px}
+  .main-nav{gap:clamp(10px,1.8vw,17px)}
+  .main-nav>a{font-size:8px}
+  .hero{column-gap:18px;min-height:620px}
+  .hero-art{min-height:360px}
+}
+@media(max-width:680px){
+  .site-header{height:68px;min-height:68px;padding:0 20px}
+  .site-header.is-scrolled{height:64px;min-height:64px}
+  .brand-mark{width:82px}
+  .brand-mark img,.site-header.is-scrolled .brand-mark img{width:82px;max-height:58px}
+  .main-nav{flex:initial}
+  .hero{min-height:0;height:auto;grid-template-columns:1fr;padding:58px 22px 48px;row-gap:10px}
+  .hero h1{font-size:clamp(58px,15vw,84px);margin:25px 0}
+  .hero-art{height:370px;min-height:0;max-width:500px;transform:none}
+  .hero-image-card{width:62%;height:82%}
+}
