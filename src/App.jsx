@@ -707,7 +707,7 @@ function App() {
                     <p>{item.description}</p>
                   </div>
                 </div>
-                <div className="collection-buy-links" aria-label={`Tautan marketplace REDBOX untuk ${item.name}` }>
+                <div className="collection-buy-links" aria-label={`Tautan marketplace REDBOX untuk ${item.name}`}>
                   <a
                     className="marketplace-link marketplace-shopee"
                     href={REDBOX.shopee}
