@@ -379,6 +379,40 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const root = document.documentElement;
+    const hero = heroRef.current;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return undefined;
+
+    let frame = 0;
+    const updateDepth = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        root.style.setProperty("--page-scroll-progress", progress.toFixed(4));
+        if (hero) {
+          const bounds = hero.getBoundingClientRect();
+          const visibility = Math.max(0, Math.min(1, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)));
+          hero.style.setProperty("--hero-depth-progress", visibility.toFixed(4));
+        }
+      });
+    };
+
+    window.addEventListener("scroll", updateDepth, { passive: true });
+    window.addEventListener("resize", updateDepth, { passive: true });
+    updateDepth();
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateDepth);
+      window.removeEventListener("resize", updateDepth);
+      root.style.removeProperty("--page-scroll-progress");
+      hero?.style.removeProperty("--hero-depth-progress");
+    };
+  }, []);
+
+  useEffect(() => {
     const revealTargets = document.querySelectorAll("[data-reveal]");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
