@@ -379,7 +379,22 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const revealTargets = document.querySelectorAll("[data-reveal]");
+    const staggerSelectors = [
+      ".brand-fact",
+      ".size-guide-card",
+      ".lookbook-item",
+      ".campaign-archive-item",
+      ".why-card",
+      ".faq-item",
+      ".contact-link",
+    ];
+    const staggerTargets = document.querySelectorAll(staggerSelectors.join(", "));
+    staggerTargets.forEach((target, index) => {
+      target.setAttribute("data-scroll-reveal", "");
+      target.style.setProperty("--scroll-reveal-delay", `${(index % 6) * 75}ms`);
+    });
+
+    const revealTargets = document.querySelectorAll("[data-reveal], [data-scroll-reveal]");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -396,7 +411,7 @@ function App() {
           }
         });
       },
-      { rootMargin: "0px 0px -48px 0px", threshold: 0.05 },
+      { rootMargin: "0px 0px -56px 0px", threshold: 0.08 },
     );
 
     revealTargets.forEach((target) => revealObserver.observe(target));
