@@ -186,3 +186,9 @@ footer>a:last-child{color:#fff}
 .c3 .category-art{background:linear-gradient(145deg,#e6e3dc,#d5d0c7)}
 .c4 .category-art{background:linear-gradient(145deg,#f0e5e2,#dfd2ce)}
 @media(max-width:640px){.fashion-backdrop{width:150px;height:150px}.garment{width:88%;height:88%}.garment-pants{width:72%}.fashion-index{font-size:7px;left:10px;top:11px}.fashion-stamp{width:32px;height:32px;right:9px;top:34px;font-size:12px}.category-art>small{left:10px;bottom:10px;font-size:7px}}
+
+
+/* Hero brand mark replaces the headline */
+.hero-brandmark{width:min(100%,520px);margin:0 0 25px;display:flex;align-items:center;min-height:130px}
+.hero-brandmark img{display:block;width:min(100%,490px);height:auto;max-height:190px;object-fit:contain;object-position:left center}
+@media(max-width:640px){.hero-brandmark{min-height:95px;margin-bottom:20px}.hero-brandmark img{width:min(100%,390px);max-height:130px}}
