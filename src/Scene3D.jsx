@@ -113,6 +113,7 @@ export default function Scene3D() {
     const pointer = { x: 0, y: 0 };
     const target = { x: 0, y: 0 };
     const onMove = event => {
+      if (event.pointerType === "touch") return;
       const rect = root.getBoundingClientRect();
       target.x = ((event.clientX - rect.left) / rect.width - 0.5) * 1.05;
       target.y = ((event.clientY - rect.top) / rect.height - 0.5) * 0.7;
@@ -152,6 +153,9 @@ export default function Scene3D() {
       if (!width || !height) return;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
+      const compactHero = width < 220;
+      camera.position.z = compactHero ? 9.2 : 8.5;
+      logoGroup.scale.setScalar(compactHero ? 0.82 : 1);
       camera.updateProjectionMatrix();
     };
     const observer = new ResizeObserver(resize);
