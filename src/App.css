@@ -532,3 +532,28 @@ footer>a:last-child:hover{color:#ff5960;border-color:#ff5960}
 @media (prefers-reduced-motion: reduce) {
   .scene3d { touch-action: pan-y; }
 }
+
+/* CONTACT REDESIGN — light editorial panel with recognizable app marks */
+.contact{background:var(--paper)!important;color:var(--ink)!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr) minmax(320px,.95fr);align-items:center}
+.contact .eyebrow{color:#777!important}
+.contact h2{color:var(--ink)!important}
+.contact h2 em{color:var(--red)!important}
+.contact>div:first-child>p:not(.eyebrow){color:#686868!important}
+.contact .red-button{background:var(--ink)!important;color:#fff!important;border:1px solid var(--ink);transition:background .2s,color .2s,transform .2s}
+.contact .red-button:hover{background:transparent!important;color:var(--ink)!important;box-shadow:none}
+.socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0!important;align-self:center}
+.socials a.social-card{min-width:0;min-height:104px;display:grid;grid-template-columns:46px minmax(0,1fr) 16px;align-items:center;gap:12px;padding:17px 14px;border:1px solid rgba(23,23,23,.12);background:#fff;color:var(--ink);transition:transform .22s,border-color .22s,box-shadow .22s}
+.socials a.social-card:hover{padding:17px 14px;background:#fff;border-color:rgba(23,23,23,.35);transform:translateY(-4px);box-shadow:0 12px 28px rgba(23,23,23,.07)}
+.social-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#f3f2ef;color:#171717}
+.social-icon svg{width:25px;height:25px;display:block}
+.social-whatsapp .social-icon{background:#eaf7ef;color:#16864a}
+.social-instagram .social-icon{background:#f8edf2;color:#bd397b}
+.social-tiktok .social-icon{background:#f0f0f0;color:#111}
+.social-facebook .social-icon{background:#edf3ff;color:#1877f2}
+.social-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.social-copy b{font:600 12px var(--display);color:var(--ink)}
+.social-copy small{font:9px var(--mono);color:#777;overflow-wrap:anywhere;line-height:1.5}
+.socials a.social-card>i{font-style:normal;font-size:16px;color:#777;text-align:right}
+@media(max-width:900px){.contact{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.socials{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.contact{grid-template-columns:1fr;gap:30px;padding:66px 20px;background:#f7f6f3!important}.contact h2{font-size:clamp(46px,12.5vw,60px)}.contact>div:first-child>p:not(.eyebrow){color:#686868!important;max-width:34ch}.socials{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.socials a.social-card,.socials a.social-card:hover{min-height:94px;grid-template-columns:36px minmax(0,1fr) 12px;gap:8px;padding:12px 9px}.social-icon{width:36px;height:36px;border-radius:10px}.social-icon svg{width:21px;height:21px}.social-copy b{font-size:10px}.social-copy small{font-size:7px}.socials a.social-card>i{font-size:13px}}
+@media(max-width:360px){.socials{grid-template-columns:1fr}.socials a.social-card{min-height:72px}}
