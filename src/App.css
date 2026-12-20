@@ -1054,3 +1054,63 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .whatsapp { width:52px; height:52px; }
   .whatsapp svg { width:29px; height:29px; }
 }
+
+
+/* Nauell Tech Dev animated top announcement */
+.topline {
+  display: block;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  background: #111;
+  color: #fff;
+  white-space: nowrap;
+  isolation: isolate;
+}
+.topline::before,
+.topline::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: clamp(18px, 5vw, 64px);
+  pointer-events: none;
+}
+.topline::before { left: 0; background: linear-gradient(90deg, #111, transparent); }
+.topline::after { right: 0; background: linear-gradient(270deg, #111, transparent); }
+.topline-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 100%;
+  animation: nauell-topline-marquee 24s linear infinite;
+  will-change: transform;
+}
+.topline-track span {
+  flex: 0 0 auto;
+  padding-right: 34px;
+  font: 600 10px var(--mono);
+  letter-spacing: .2em;
+}
+.topline-track b {
+  color: #ff5960;
+  padding: 0 18px;
+  font-weight: 700;
+}
+@keyframes nauell-topline-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.topline:hover .topline-track { animation-play-state: paused; }
+@media (max-width: 640px) {
+  .topline { height: 29px; min-height: 29px; }
+  .topline-track span { font-size: 8px; letter-spacing: .16em; padding-right: 24px; }
+  .topline-track b { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topline-track { animation: none; justify-content: center; width: 100%; }
+  .topline-track span:not(:first-child) { display: none; }
+}
