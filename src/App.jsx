@@ -1,158 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import { REDBOX, SOCIAL_LINKS } from "./data/brand.js";
-import { CAMPAIGNS, LOOKBOOK_ITEMS } from "./data/editorial.js";
 
-const collections = [
-  ["01", "KAOS PENDEK", "Nyaman untuk setiap gerak.", "/assets/images/short-sleeve.jpg"],
-  ["02", "KAOS PANJANG", "Layering ringan untuk harimu.", "/assets/images/long-sleeve.jpg"],
-  ["03", "KEMEJA POLO", "Rapi tanpa kehilangan gaya.", "/assets/images/polo.jpg"],
-  ["04", "CELANA", "Bebas bergerak, tetap percaya diri.", "/assets/images/pants.jpg"],
-  ["05", "KOLEKSI TERBARU", "Temukan pilihan favoritmu.", "/assets/images/collections.jpg"],
-];
-
-const sizeGuides = [
-  { title: "T-SHIRT ANAK TANGGUNG", columns: ["Size", "Usia", "BB (kg)", "LD", "PJB"], rows: [["M","9–11 th","33–38","44","57"],["L","11–13 th","38–43","46","61"],["XL","13–15 th","43–48","48","65"],["XXL","15–17 th","48–53","50","69"]] },
-  { title: "T-SHIRT ANAK TANGGUNG SEMI OVERSIZE", columns: ["Size", "Usia", "BB (kg)", "LD", "PJB"], rows: [["M","9–11 th","33–38","46","57"],["L","11–13 th","38–43","48","61"],["XL","13–15 th","43–48","50","65"],["XXL","15–17 th","48–53","52","69"]] },
-  { title: "T-SHIRT TANGAN PANJANG", columns: ["Size", "Usia", "BB (kg)", "LD", "PJB", "PJT"], rows: [["M","9–11 th","33–38","44","57","53"],["L","11–13 th","38–43","46","61","55"],["XL","13–15 th","43–48","48","65","57"],["XXL","15–17 th","48–53","50","69","59"]] },
-  { title: "KEMEJA ANAK TANGGUNG", columns: ["Size", "Usia", "BB (kg)", "LD", "PJB", "PJT"], rows: [["M","9–11 th","33–38","44","57","53"],["L","11–13 th","38–43","46","61","55"],["XL","13–15 th","43–48","48","65","57"],["XXL","15–17 th","48–53","50","69","59"]] },
-  { title: "SWEATER HOODIE", columns: ["Size", "Usia", "BB (kg)", "LD", "PJB", "PJT"], rows: [["M","9–11 th","33–38","46","58","51"],["L","11–13 th","38–43","48","60","53"],["XL","13–15 th","43–48","50","63","55"],["XXL","15–17 th","48–53","52","66","58"]] },
-  { title: "JACKET", columns: ["Size", "Usia", "BB (kg)", "LD", "PJB", "PJT"], rows: [["M","9–11 th","33–38","48","58","49"],["L","11–13 th","38–43","50","61","52"],["XL","13–15 th","43–48","53","65","56"],["XXL","15–17 th","48–53","56","68","58"]] },
-  { title: "CELANA PANJANG", columns: ["Size", "Usia", "BB (kg)", "LK", "LP", "PJ"], rows: [["M","9–11 th","33–38","64","26","80"],["L","11–13 th","38–43","66","27","84"],["XL","13–15 th","43–48","68","28","88"],["XXL","15–17 th","48–53","70","29","92"]] },
-  { title: "CELANA PENDEK", columns: ["Size", "Usia", "BB (kg)", "LK", "LP", "PJ"], rows: [["M","9–11 th","33–38","64","26","43"],["L","11–13 th","38–43","66","27","44"],["XL","13–15 th","43–48","68","28","45"],["XXL","15–17 th","48–53","70","29","47"]] },
-  { title: "CELANA SPORT PANJANG", columns: ["Size", "Usia", "BB (kg)", "LK", "LP", "PJ", "LB"], rows: [["M","9–11 th","–","60","22","92","26"],["L","11–13 th","–","62","23","94","28"],["XL","13–15 th","–","64","24","96","30"],["XXL","15–17 th","–","66","25","98","32"]] },
-  { title: "CELANA SPORT PENDEK", columns: ["Size", "Usia", "BB (kg)", "LK", "LP", "PJ"], rows: [["M","9–11 th","–","60","48","52"],["L","11–13 th","–","62","50","54"],["XL","13–15 th","–","62","50","54"],["XXL","15–17 th","–","66","54","58"]] },
-  { title: "CELANA JEANS", columns: ["Size", "Usia", "BB (kg)", "LP (Pinggang)", "PJ"], rows: [["M","9–11 th","33–38","70","90"],["L","11–13 th","38–43","72","92"],["XL","13–15 th","43–48","74","94"],["XXL","15–17 th","48–53","76","96"]] },
-];
-
-const faqs = [
-  ["REDBOX untuk usia berapa?", "REDBOX menghadirkan pakaian untuk anak dan remaja usia sekitar 9–17 tahun."],
-  ["Bagaimana memilih ukuran yang tepat?", "Gunakan panduan ukuran di halaman ini sebagai acuan. Ukur pakaian yang biasa dipakai dan bandingkan dengan tabel. Toleransi ukuran dapat berbeda sekitar 2 cm."],
-  ["Di mana bisa membeli produk REDBOX?", "Kunjungi toko resmi REDBOX_OFFICIALSTORE di Shopee melalui tombol belanja pada website ini."],
-  ["Bagaimana menghubungi REDBOX?", "Kamu dapat menghubungi tim REDBOX melalui WhatsApp atau akun media sosial resmi yang tercantum di halaman kontak."],
-];
-
-function Reveal({ children, className = "" }) {
-  const elementRef = useRef(null);
-  useEffect(() => {
-    const node = elementRef.current;
-    if (!node) return undefined;
-    if (!("IntersectionObserver" in window)) {
-      node.classList.add("is-visible");
-      return undefined;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        node.classList.add("is-visible");
-        observer.disconnect();
-      }
-    }, { threshold: 0.08, rootMargin: "0px 0px -35px 0px" });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-  return <div ref={elementRef} className={`reveal ${className}`}>{children}</div>;
+const nav = [["Koleksi","#collection"],["Panduan Size","#size-guide"],["Cerita Kami","#story"],["Kontak","#contact"]];
+const groups = [["01","KAOS PENDEK","Nyaman untuk setiap gerak."],["02","KAOS PANJANG","Layering ringan untuk harimu."],["03","KEMEJA & POLO","Rapi tanpa kehilangan gaya."],["04","CELANA","Bebas bergerak, tetap percaya diri."],["05","HOODIE & JAKET","Temani setiap petualangan."]];
+const sizeData = [{name:"T-SHIRT REGULER",head:["SIZE","BB (KG)","LEBAR DADA","PANJANG"],rows:[["M","33–38","44","57"],["L","38–43","46","61"],["XL","43–48","48","65"],["XXL","48–53","50","69"]]},{name:"SEMI OVERSIZE",head:["SIZE","BB (KG)","LEBAR DADA","PANJANG"],rows:[["M","33–38","46","57"],["L","38–43","48","61"],["XL","43–48","50","65"],["XXL","48–53","52","69"]]},{name:"CELANA JEANS",head:["SIZE","BB (KG)","PINGGANG","PANJANG"],rows:[["M","33–38","70","90"],["L","38–43","72","92"],["XL","43–48","74","94"],["XXL","48–53","76","96"]]}];
+const faqs=[["REDBOX untuk usia berapa?","REDBOX menghadirkan pakaian untuk anak dan remaja usia sekitar 9–17 tahun."],["Di mana bisa membeli produk REDBOX?","Kunjungi toko resmi REDBOX_OFFICIALSTORE di Shopee."],["Bagaimana memilih ukuran?","Gunakan panduan ukuran sebagai acuan dan bandingkan dengan pakaian yang biasa digunakan. Toleransi pengukuran sekitar ±2 cm."]];
+function Reveal({children}){const ref=useRef(null);const [visible,setVisible]=useState(false);useEffect(()=>{const node=ref.current;if(!node)return;if(!("IntersectionObserver" in window)){setVisible(true);return;}const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setVisible(true);io.disconnect();}},{threshold:.12});io.observe(node);return()=>io.disconnect();},[]);return <div ref={ref} className={visible?"reveal visible":"reveal"}>{children}</div>;}
+export default function App(){
+ const [menu,setMenu]=useState(false),[size,setSize]=useState(0),[faq,setFaq]=useState(0),[scrolled,setScrolled]=useState(false);
+ useEffect(()=>{const f=()=>setScrolled(window.scrollY>25);window.addEventListener("scroll",f,{passive:true});f();return()=>window.removeEventListener("scroll",f)},[]);
+ return <><div className="topline">REDBOX OFFICIAL <i>✳</i> NYAMAN BERGERAK, BEBAS BEREKSPRESI</div>
+ <header className={scrolled?"header compact":"header"}><a href="#home" className="logo"><img src="/assets/logo/logo-lockup.png" alt="REDBOX OFFICIAL"/></a><nav className={menu?"nav open":"nav"}>{nav.map(([t,h])=><a key={h} href={h} onClick={()=>setMenu(false)}>{t}</a>)}<a className="nav-cta" href={REDBOX.shopee} target="_blank" rel="noreferrer">BELANJA ↗</a></nav><button className="menu" onClick={()=>setMenu(!menu)} aria-label="Buka menu">☰</button></header>
+ <main><section className="hero" id="home"><div className="hero-grid"/><div className="hero-copy"><p className="eyebrow"><i/> INDONESIAN KIDS & TEEN FASHION · EST. 2021</p><h1>BERANI<br/><em>JADI DIRIMU.</em></h1><p className="lead">Gaya yang mengikuti langkahmu. Pakaian nyaman untuk anak dan remaja yang terus bergerak, tumbuh, dan mengekspresikan diri.</p><div className="actions"><a className="red-button" href={REDBOX.shopee} target="_blank" rel="noreferrer">JELAJAHI KOLEKSI ↗</a><a className="underlink" href="#story">KENALI REDBOX ↓</a></div><div className="hero-foot"><span>01 / 05</span><span>MADE FOR EVERY MOVE</span></div></div>
+ <div className="stage"><div className="stage-shadow"/><div className="ring ring-a"/><div className="ring ring-b"/><div className="cube"><div className="face front"><b>RB</b><strong>REDBOX</strong><small>OFFICIAL · EST. 2021</small></div><div className="face side">BE YOURSELF</div><div className="face top">MOVE FREELY</div></div><div className="chip chip-one">STYLE<br/>IS YOURS</div><div className="chip chip-two">✳</div><div className="stage-caption">3D BRAND EXPERIENCE <span>01 — 05</span></div></div><a className="scroll" href="#collection">↓ &nbsp; SCROLL TO EXPLORE</a></section>
+ <div className="ticker"><div>{Array.from({length:4},(_,i)=><span key={i}>BE YOURSELF <b>✳</b> MOVE FREELY <b>✳</b> REDBOX OFFICIAL <b>✳</b></span>)}</div></div>
+ <section className="section collection" id="collection"><Reveal><div className="section-head"><div><p className="eyebrow">01 — THE COLLECTION</p><h2>PILIH GAYAMU<span>.</span></h2></div><p>Temukan kategori favoritmu. Visual produk akan hadir dengan format gambar baru yang seragam.</p></div></Reveal><div className="category-grid">{groups.map(([n,t,d],i)=><Reveal key={n}><a className={"category c"+i} href={REDBOX.shopee} target="_blank" rel="noreferrer"><div className="category-art"><div className="disc"/><div className="art-object"><b>{n}</b><span>REDBOX</span><i>✳</i></div><small>VISUAL SPACE · {n}</small></div><div className="category-meta"><div><h3>{t}</h3><p>{d}</p></div><b>↗</b></div></a></Reveal>)}</div></section>
+ <section className="manifesto"><div className="manifesto-orb"><b>R</b></div><Reveal><p className="eyebrow">A LITTLE MORE ABOUT US</p><h2>BUKAN SEKADAR<br/><em>PAKAIAN.</em></h2><p>Ini tentang rasa nyaman menjadi diri sendiri. Tentang berani mencoba, bebas bergerak, dan tumbuh dengan cara yang kamu pilih.</p></Reveal><small>EXPRESS YOURSELF · READY TO MOVE · DETAIL MATTERS</small></section>
+ <section className="section size-section" id="size-guide"><Reveal><div className="section-head"><div><p className="eyebrow">02 — FIND YOUR FIT</p><h2>UKURAN YANG<br/>PAS<span>.</span></h2></div><p>Ukuran dalam sentimeter kecuali berat badan. Pilih kategori untuk melihat panduan.</p></div></Reveal><div className="size-panel"><div className="size-tabs">{sizeData.map((s,i)=><button key={s.name} className={size===i?"active":""} onClick={()=>setSize(i)}>{String(i+1).padStart(2,"0")} &nbsp; {s.name}</button>)}</div><div className="table-box"><p>SIZE CHART / {sizeData[size].name}</p><div className="table-scroll"><table><thead><tr>{sizeData[size].head.map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{sizeData[size].rows.map(row=><tr key={row[0]}>{row.map((x,i)=><td key={i}>{x}</td>)}</tr>)}</tbody></table></div><small>* Toleransi pengukuran sekitar ±2 cm.</small></div></div></section>
+ <section className="story" id="story"><Reveal><p className="eyebrow">03 — OUR STORY · EST. 2021</p><h2>NYAMAN BERGERAK.<br/><em>BEBAS BEREKSPRESI.</em></h2><div className="story-bottom"><p>REDBOX hadir untuk anak dan remaja yang punya banyak hal untuk dijelajahi. Kami percaya pakaian seharusnya memberi ruang untuk bergerak, mencoba hal baru, dan menjadi diri sendiri.</p><div className="values"><span><b>01</b> EXPRESS YOURSELF</span><span><b>02</b> READY TO MOVE</span><span><b>03</b> DETAIL MATTERS</span></div></div></Reveal></section>
+ <section className="faq section"><div><p className="eyebrow">GOOD TO KNOW</p><h2>ADA YANG<br/><em>DITANYAKAN?</em></h2></div><div className="faq-list">{faqs.map(([q,a],i)=><div className="faq-item" key={q}><button onClick={()=>setFaq(faq===i?-1:i)}>{q}<b>{faq===i?"−":"+"}</b></button>{faq===i&&<p>{a}</p>}</div>)}</div></section>
+ <section className="contact" id="contact"><div><p className="eyebrow">LET'S CONNECT</p><h2>LET'S MAKE<br/><em>YOUR MOVE.</em></h2><p>Temukan koleksi favoritmu atau sapa kami melalui kanal resmi REDBOX.</p><a className="red-button" href={REDBOX.shopee} target="_blank" rel="noreferrer">SHOP REDBOX ↗</a></div><div className="socials">{SOCIAL_LINKS.map(l=><a href={l.href} key={l.name} target="_blank" rel="noreferrer"><span>{l.name}</span><b>{l.username}</b><i>↗</i></a>)}</div></section></main>
+ <footer><a href="#home"><img src="/assets/logo/logo-lockup.png" alt="REDBOX"/></a><span>NYAMAN BERGERAK. BEBAS BEREKSPRESI.</span><small>© {REDBOX.copyrightYear} REDBOX OFFICIAL · INDONESIA</small><a href="#home">BACK TO TOP ↑</a></footer><a className="whatsapp" href={REDBOX.whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp">✳</a></>;
 }
-
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSize, setActiveSize] = useState(0);
-  const [openFaq, setOpenFaq] = useState(0);
-  const [lightbox, setLightbox] = useState(null);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (lightbox === null) return undefined;
-    const onKey = (event) => {
-      if (event.key === "Escape") setLightbox(null);
-      if (event.key === "ArrowRight") setLightbox((value) => (value + 1) % LOOKBOOK_ITEMS.length);
-      if (event.key === "ArrowLeft") setLightbox((value) => (value - 1 + LOOKBOOK_ITEMS.length) % LOOKBOOK_ITEMS.length);
-    };
-    window.addEventListener("keydown", onKey);
-    document.body.classList.add("modal-open");
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.classList.remove("modal-open");
-    };
-  }, [lightbox]);
-
-  const navItems = [["Koleksi", "#collection"], ["Size Guide", "#size-guide"], ["Lookbook", "#lookbook"], ["Cerita Kami", "#story"], ["Kontak", "#contact"]];
-
-  return (
-    <>
-      <div className="announcement">REDBOX OFFICIAL <span>·</span> NYAMAN BERGERAK, BEBAS BEREKSPRESI</div>
-      <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
-        <a className="brand-mark" href="#home" aria-label="REDBOX home"><img src="/assets/logo/logo-lockup.png" alt="REDBOX OFFICIAL" /></a>
-        <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Navigasi utama">
-          {navItems.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
-          <a className="nav-shop" href={REDBOX.shopee} target="_blank" rel="noreferrer">BELANJA ↗</a>
-        </nav>
-        <button className="menu-toggle" type="button" aria-label="Buka menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}><span/><span/></button>
-      </header>
-
-      <main>
-        <section className="hero" id="home">
-          <div className="hero-grid" aria-hidden="true"/>
-          <div className="hero-copy">
-            <p className="eyebrow"><span className="eyebrow-line"/> INDONESIAN KIDS & TEEN FASHION · EST. 2021</p>
-            <h1>BERANI<br/><em>JADI DIRIMU.</em></h1>
-            <p className="hero-description">Gaya yang mengikuti langkahmu. Pakaian nyaman untuk anak dan remaja yang terus bergerak, tumbuh, dan mengekspresikan diri.</p>
-            <div className="hero-actions"><a className="button button-red" href={REDBOX.shopee} target="_blank" rel="noreferrer">JELAJAHI KOLEKSI <span>↗</span></a><a className="text-link" href="#story">KENALI REDBOX <span>↓</span></a></div>
-            <div className="hero-index"><span>01 / 05</span><span>MADE FOR EVERY MOVE</span></div>
-          </div>
-          <div className="hero-art" aria-label="Kampanye fashion REDBOX">
-            <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/>
-            <div className="hero-image-card"><img src="/assets/images/hero.jpg" alt="Kampanye pakaian REDBOX" fetchPriority="high"/><span className="image-stamp">R<br/>B</span></div>
-            <div className="floating-label label-top">MOVE<br/>YOUR WAY</div>
-            <div className="floating-label label-bottom">REDBOX<br/><b>OFFICIAL</b></div>
-            <div className="hero-vertical">STYLE IS YOURS · SINCE 2021</div>
-          </div>
-          <a className="scroll-cue" href="#collection"><span/> SCROLL TO EXPLORE</a>
-        </section>
-
-        <section className="ticker" aria-label="Brand statement"><div className="ticker-track">{Array.from({length: 4}, (_, i) => <span key={i}>BE YOURSELF <b>✳</b> MOVE FREELY <b>✳</b> REDBOX OFFICIAL <b>✳</b></span>)}</div></section>
-
-        <section className="section collection-section" id="collection">
-          <Reveal><div className="section-heading"><div><p className="eyebrow">01 — THE COLLECTION</p><h2>PILIH GAYAMU<span>.</span></h2></div><p>Dibuat untuk menemani setiap cerita, setiap gerak, dan setiap versi dirimu.</p></div></Reveal>
-          <div className="collection-grid">{collections.map(([number, name, description, image], index) => <Reveal className={index === 0 ? "collection-card card-featured" : "collection-card"} key={number}><a href={REDBOX.shopee} target="_blank" rel="noreferrer" className="collection-link"><div className="collection-image"><img src={image} alt={name} loading="lazy"/><span className="collection-number">{number}</span><span className="collection-arrow">↗</span></div><div className="collection-meta"><div><h3>{name}</h3><p>{description}</p></div><span>EXPLORE</span></div></a></Reveal>)}</div>
-        </section>
-
-        <section className="manifesto">
-          <div className="manifesto-orb" aria-hidden="true"><span>R</span></div>
-          <Reveal><p className="eyebrow">A LITTLE MORE ABOUT US</p><h2>BUKAN SEKADAR<br/><em>PAKAIAN.</em></h2><p className="manifesto-copy">Ini tentang rasa nyaman menjadi diri sendiri. Tentang berani mencoba, bebas bergerak, dan tumbuh dengan cara yang kamu pilih.</p></Reveal>
-          <span className="manifesto-side">EXPRESS YOURSELF · READY TO MOVE · DETAIL MATTERS</span>
-        </section>
-
-        <section className="section size-section" id="size-guide">
-          <Reveal><div className="section-heading"><div><p className="eyebrow">02 — FIND YOUR FIT</p><h2>UKURAN YANG<br/>PAS<span>.</span></h2></div><p>Gunakan panduan berikut untuk menemukan ukuran yang nyaman. Semua ukuran dalam sentimeter kecuali berat badan.</p></div></Reveal>
-          <div className="size-layout"><div className="size-tabs" role="tablist" aria-label="Kategori panduan ukuran">{sizeGuides.map((guide, index) => <button key={guide.title} type="button" role="tab" aria-selected={activeSize === index} className={activeSize === index ? "size-tab active" : "size-tab"} onClick={() => setActiveSize(index)}><span>{String(index + 1).padStart(2, "0")}</span>{guide.title}</button>)}</div><div className="size-table-wrap"><div className="size-table-title"><span>SIZE CHART</span><b>{sizeGuides[activeSize].title}</b></div><div className="table-scroll"><table><thead><tr>{sizeGuides[activeSize].columns.map((column) => <th key={column}>{column}</th>)}</tr></thead><tbody>{sizeGuides[activeSize].rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody></table></div><p className="size-note">* Toleransi pengukuran sekitar ±2 cm. Disarankan mengukur pakaian yang biasa digunakan.</p></div></div>
-        </section>
-
-        <section className="lookbook-section" id="lookbook"><div className="section lookbook-inner"><Reveal><div className="section-heading light-heading"><div><p className="eyebrow">03 — THE LOOKBOOK</p><h2>REAL PEOPLE.<br/><em>REAL MOVES.</em></h2></div><p>Setiap hari adalah ruang untuk berekspresi. Lihat dunia REDBOX melalui lensa kami.</p></div></Reveal><div className="lookbook-grid">{LOOKBOOK_ITEMS.map((item, index) => <Reveal key={item.image} className="lookbook-item"><button type="button" onClick={() => setLightbox(index)} aria-label={`Lihat foto ${item.caption}`}><img src={item.image} alt={item.alt} loading="lazy"/><span className="lookbook-overlay"><b>{item.caption}</b><small>VIEW IMAGE ↗</small></span></button></Reveal>)}<div className="lookbook-note"><span>REDBOX</span><p>WEAR YOUR<br/>OWN STORY.</p><small>COLLECTION / 2026</small></div></div></div></section>
-
-        <section className="campaign-section"><div className="campaign-image"><img src={CAMPAIGNS[0]?.image || "/assets/images/collections.jpg"} alt={CAMPAIGNS[0]?.imageAlt || "Kampanye REDBOX"} loading="lazy"/></div><div className="campaign-copy"><p className="eyebrow">04 — CAMPAIGN ARCHIVE</p><span className="campaign-number">01 / 2026</span><h2>MAKE<br/><em>YOUR MOVE.</em></h2><p>Temukan koleksi dan kabar terbaru REDBOX melalui toko resmi kami.</p><a className="button button-light" href={REDBOX.shopee} target="_blank" rel="noreferrer">KUNJUNGI TOKO <span>↗</span></a></div></section>
-
-        <section className="section story-section" id="story"><Reveal><div className="story-top"><p className="eyebrow">05 — OUR STORY · EST. 2021</p><span>INDONESIA</span></div><h2>NYAMAN BERGERAK.<br/><em>BEBAS BEREKSPRESI.</em></h2><div className="story-bottom"><p>REDBOX hadir untuk anak dan remaja yang punya banyak hal untuk dijelajahi. Kami percaya pakaian seharusnya memberi ruang untuk bergerak, mencoba hal baru, dan menjadi diri sendiri.</p><div className="story-values"><div><b>01</b><span>EXPRESS<br/>YOURSELF</span></div><div><b>02</b><span>READY<br/>TO MOVE</span></div><div><b>03</b><span>DETAIL<br/>MATTERS</span></div></div></div></Reveal></section>
-
-        <section className="faq-section" id="faq"><div className="section faq-layout"><Reveal><div><p className="eyebrow">GOOD TO KNOW</p><h2>ADA YANG<br/><em>DITANYAKAN?</em></h2><p className="faq-intro">Beberapa hal yang mungkin ingin kamu ketahui tentang REDBOX.</p></div></Reveal><div className="faq-list">{faqs.map(([question, answer], index) => <div className={openFaq === index ? "faq-item open" : "faq-item"} key={question}><button type="button" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? -1 : index)}><span>{question}</span><b>{openFaq === index ? "−" : "+"}</b></button>{openFaq === index && <p>{answer}</p>}</div>)}</div></div></section>
-
-        <section className="contact-section" id="contact"><div className="section contact-inner"><Reveal><p className="eyebrow">LET'S CONNECT</p><h2>LET'S MAKE<br/><em>YOUR MOVE.</em></h2><p className="contact-lead">Temukan koleksi favoritmu atau sapa kami melalui kanal resmi REDBOX.</p><a className="button button-red" href={REDBOX.shopee} target="_blank" rel="noreferrer">SHOP REDBOX <span>↗</span></a></Reveal><div className="social-list">{SOCIAL_LINKS.filter((link) => link.name !== "WhatsApp").map((link) => <a href={link.href} key={link.name} target="_blank" rel="noreferrer"><span>{link.name}</span><b>{link.username}</b><i>↗</i></a>)}<a href={REDBOX.whatsappUrl} target="_blank" rel="noreferrer"><span>WhatsApp</span><b>+62 813-2489-8585</b><i>↗</i></a></div></div></section>
-      </main>
-
-      <footer className="site-footer"><a href="#home" className="footer-logo"><img src="/assets/logo/logo-lockup.png" alt="REDBOX OFFICIAL"/></a><p>NYAMAN BERGERAK. BEBAS BEREKSPRESI.</p><span>© {REBOX_YEAR()} REDBOX OFFICIAL · INDONESIA</span><a href="#home" className="back-top">BACK TO TOP ↑</a></footer>
-      <a className="floating-whatsapp" href={REDBOX.whatsappUrl} target="_blank" rel="noreferrer" aria-label="Chat WhatsApp REDBOX">✳</a>
-
-      {lightbox !== null && LOOKBOOK_ITEMS[lightbox] && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Foto lookbook" onClick={(event) => { if (event.target === event.currentTarget) setLightbox(null); }}><button type="button" className="lightbox-close" onClick={() => setLightbox(null)} aria-label="Tutup">×</button><img src={LOOKBOOK_ITEMS[lightbox].image} alt={LOOKBOOK_ITEMS[lightbox].alt}/><p>{LOOKBOOK_ITEMS[lightbox].caption}</p></div>}
-    </>
-  );
-}
-
-function REBOX_YEAR() { return REDBOX.copyrightYear || new Date().getFullYear(); }
-
-export default App;
