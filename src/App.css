@@ -1095,11 +1095,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font: 600 10px var(--mono);
   letter-spacing: .2em;
 }
-.topline-track b {
-  color: #ff5960;
-  padding: 0 18px;
-  font-weight: 700;
-}
 @keyframes nauell-topline-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -1108,7 +1103,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 640px) {
   .topline { height: 29px; min-height: 29px; }
   .topline-track span { font-size: 8px; letter-spacing: .16em; padding-right: 24px; }
-  .topline-track b { padding-inline: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .topline-track { animation: none; justify-content: center; width: 100%; }
