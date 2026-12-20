@@ -669,7 +669,7 @@ function App() {
             <img
               src="/assets/images/hero.jpg"
               alt="Foto koleksi pakaian anak dan remaja REDBOX"
-              loading="lazy"
+              loading="lazy" decoding="async"
               onError={hideMissingImage}
             />
             <figcaption>
@@ -695,7 +695,7 @@ function App() {
                   <img
                     src={item.image}
                     alt={`REDBOX ${item.name.toLowerCase()} collection`}
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                     onError={hideMissingImage}
                   />
                   <span className="photo-number">{item.number}</span>
@@ -707,7 +707,7 @@ function App() {
                     <p>{item.description}</p>
                   </div>
                 </div>
-                <div className="collection-buy-links" aria-label={`Beli atau kunjungi REDBOX untuk ${item.name}`}>
+                <div className="collection-buy-links" aria-label={`Tautan marketplace REDBOX untuk ${item.name}` }>
                   <a
                     className="marketplace-link marketplace-shopee"
                     href={REDBOX.shopee}
@@ -715,7 +715,7 @@ function App() {
                     rel="noopener noreferrer"
                     aria-label={`Beli ${item.name} di Shopee REDBOX`}
                   >
-                    <img src="https://cdn.simpleicons.org/shopee/FFFFFF" alt="" loading="lazy" />
+                    <img src="https://cdn.simpleicons.org/shopee/FFFFFF" alt="" loading="lazy" decoding="async" />
                     <span>Shopee</span>
                   </a>
                   <a
@@ -723,9 +723,9 @@ function App() {
                     href={REDBOX.tiktok}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Kunjungi TikTok REDBOX untuk ${item.name}`}
+                    aria-label="Kunjungi profil TikTok REDBOX"
                   >
-                    <img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="" loading="lazy" />
+                    <img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="" loading="lazy" decoding="async" />
                     <span>TikTok</span>
                   </a>
                 </div>
@@ -795,7 +795,7 @@ function App() {
                   }}
                 >
                   <span className="lookbook-image">
-                    <img src={item.image} alt={item.alt} loading="lazy" onError={hideMissingImage} />
+                    <img src={item.image} alt={item.alt} loading="lazy" decoding="async" onError={hideMissingImage} />
                     <span className="lookbook-image-mark" aria-hidden="true">↗</span>
                   </span>
                   <span className="lookbook-caption">
@@ -833,7 +833,7 @@ function App() {
                 <img
                   src={CAMPAIGNS[0].image}
                   alt={CAMPAIGNS[0].imageAlt}
-                  loading="lazy"
+                  loading="lazy" decoding="async"
                   onError={hideMissingImage}
                 />
                 <div className="featured-campaign-shade" />
@@ -850,7 +850,7 @@ function App() {
                       <img
                         src={campaign.image}
                         alt={campaign.imageAlt}
-                        loading="lazy"
+                        loading="lazy" decoding="async"
                         onError={hideMissingImage}
                       />
                       <span>{campaign.year}</span>
@@ -875,7 +875,7 @@ function App() {
           <img
             src="/assets/images/lookbook/look-01.jpg"
             alt="REDBOX brand story"
-            loading="lazy"
+            loading="lazy" decoding="async"
             onError={hideMissingImage}
           />
           <div className="campaign-overlay" />
