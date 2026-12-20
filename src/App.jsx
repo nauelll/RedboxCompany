@@ -774,7 +774,7 @@ function App() {
         <section className="lookbook-section" id="lookbook" aria-labelledby="lookbook-title" data-reveal data-animation="fade-up">
           <div className="editorial-section-heading">
             <div>
-              <span className="section-label">03 / GALERI FOTO</span>
+              <span className="section-label">04 / GALERI FOTO</span>
               <h2 id="lookbook-title">GALERI FOTO<span>.</span></h2>
             </div>
             <p>Koleksi foto gaya REDBOX.</p>
@@ -821,7 +821,7 @@ function App() {
         <section className="archive-section" id="campaign" aria-labelledby="campaign-title" data-reveal data-animation="scale">
           <div className="editorial-section-heading">
             <div>
-              <span className="section-label">04 / PROMO ARCHIVE</span>
+              <span className="section-label">05 / CERITA & KAMPANYE</span>
               <h2 id="campaign-title">LEBIH DARI <span>ORDINARY.</span></h2>
             </div>
             <p>Cerita dan kegiatan REDBOX.</p>
@@ -880,7 +880,7 @@ function App() {
           />
           <div className="campaign-overlay" />
           <div className="campaign-content">
-            <span className="section-label">05 / FILOSOFI REDBOX</span>
+            <span className="section-label">06 / FILOSOFI REDBOX</span>
             <h2 id="story-title">
               TAK HARUS SAMA.<br />
               <span>SAATNYA JADI</span><br />
@@ -895,7 +895,7 @@ function App() {
 
         <section className="why-section" id="why-redbox" aria-labelledby="why-title" data-reveal data-animation="fade-up">
           <div className="section-index">
-            <span>06 / WHY REDBOX</span>
+            <span>07 / WHY REDBOX</span>
             <span>OUR BRAND PROMISE</span>
           </div>
           <div className="why-heading">
@@ -926,7 +926,7 @@ function App() {
 
         <section className="faq-section" id="faq" aria-labelledby="faq-title" data-reveal data-animation="fade-up">
           <div className="section-index">
-            <span>07 / INFORMATION</span>
+            <span>08 / INFORMATION</span>
             <span>HELP & SHOPPING GUIDE</span>
           </div>
           <div className="faq-layout">
@@ -965,7 +965,7 @@ function App() {
 
         <section className="contact-section" id="contact" aria-labelledby="contact-title" data-reveal data-animation="fade-up">
           <div className="section-index">
-            <span>08 / KONTAK</span>
+            <span>09 / KONTAK</span>
             <span>WE&apos;RE HERE TO HELP</span>
           </div>
           <div className="contact-content">
