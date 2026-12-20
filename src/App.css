@@ -590,3 +590,109 @@ footer>a:last-child:hover{color:#ff5960;border-color:#ff5960}
     aspect-ratio: 1 / 1 !important;
   }
 }
+
+
+/* A LITTLE MORE ABOUT US — elevated REDBOX brand emblem */
+.manifesto-brandmark{
+  width:min(34vw,410px);
+  aspect-ratio:1;
+  right:8%;
+  border-radius:50%;
+  isolation:isolate;
+  transform:translateY(-50%);
+  animation:brandmark-drift 7s ease-in-out infinite;
+}
+.manifesto-brandmark:before{
+  content:"";
+  position:absolute;
+  inset:7%;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:50%;
+  box-shadow:0 0 70px rgba(229,35,45,.12),inset 0 0 55px rgba(229,35,45,.08);
+}
+.manifesto-brandmark:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border:1px solid rgba(229,35,45,.48);
+  border-radius:50%;
+  transform:rotateX(68deg) rotate(-18deg);
+  box-shadow:0 0 24px rgba(229,35,45,.12);
+}
+.manifesto-brandmark img{
+  position:relative;
+  z-index:2;
+  width:72%;
+  max-height:none;
+  padding:24px;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+  box-shadow:0 28px 70px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.18);
+  backdrop-filter:blur(14px);
+  animation:brandmark-pulse 5s ease-in-out infinite;
+}
+.brandmark-glow{
+  position:absolute;
+  z-index:-1;
+  width:62%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(229,35,45,.34),rgba(229,35,45,.08) 48%,transparent 72%);
+  filter:blur(12px);
+}
+.brandmark-orbit{
+  position:absolute;
+  z-index:1;
+  width:94%;
+  height:34%;
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:50%;
+  transform:rotate(-28deg);
+  pointer-events:none;
+}
+.brandmark-orbit-one{animation:brandmark-orbit 16s linear infinite}
+.brandmark-orbit-two{
+  width:108%;
+  height:46%;
+  border-color:rgba(229,35,45,.52);
+  transform:rotate(58deg);
+  animation:brandmark-orbit-reverse 21s linear infinite;
+}
+.brandmark-caption{
+  position:absolute;
+  z-index:3;
+  bottom:8%;
+  padding:9px 13px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(20,20,20,.62);
+  color:#eee;
+  font:8px var(--mono);
+  letter-spacing:.18em;
+  backdrop-filter:blur(12px);
+}
+.brandmark-caption i{color:#ff414a;font-style:normal;margin:0 5px}
+@keyframes brandmark-drift{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes brandmark-pulse{0%,100%{box-shadow:0 28px 70px rgba(0,0,0,.32),0 0 0 rgba(229,35,45,0)}50%{box-shadow:0 34px 80px rgba(0,0,0,.36),0 0 36px rgba(229,35,45,.2)}}
+@keyframes brandmark-orbit{to{transform:rotate(332deg)}}
+@keyframes brandmark-orbit-reverse{to{transform:rotate(-302deg)}}
+@media(max-width:900px){
+  .manifesto-brandmark{width:34vw;right:1%}
+  .manifesto-brandmark img{width:78%;padding:16px}
+}
+@media(max-width:640px){
+  .manifesto-brandmark{
+    width:min(78%,290px);
+    margin:38px auto 8px;
+    transform:none;
+    animation:brandmark-drift-mobile 7s ease-in-out infinite;
+  }
+  .manifesto-brandmark img{width:72%;padding:18px;max-height:none}
+  .brandmark-caption{bottom:7%;font-size:7px}
+  .brandmark-orbit{width:100%;height:36%}
+  .brandmark-orbit-two{width:112%;height:48%}
+}
+@keyframes brandmark-drift-mobile{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(prefers-reduced-motion:reduce){
+  .manifesto-brandmark,.manifesto-brandmark img,.brandmark-orbit{animation:none!important}
+}
