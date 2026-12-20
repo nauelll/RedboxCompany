@@ -3341,3 +3341,181 @@ button {
     will-change: auto;
   }
 }
+
+
+
+/* REDBOX 3D EXPERIENCE — layered depth, pointer tilt and tactile product cards. */
+.hero {
+  perspective: 1450px;
+  perspective-origin: 68% 48%;
+  transform-style: preserve-3d;
+}
+
+.hero-image {
+  transform:
+    translate3d(var(--hero-pointer-x, 0px), calc(var(--hero-pointer-y, 0px) + var(--hero-scroll-y, 0px)), 0)
+    rotateY(var(--hero-tilt-y, 0deg))
+    rotateX(var(--hero-tilt-x, 0deg))
+    scale(calc(1.08 + var(--hero-depth-progress, 0) * .035));
+  transform-origin: 62% 48%;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.hero-copy {
+  transform: translateY(-48%) translateZ(64px);
+}
+
+.hero-topline,
+.hero-bottomline {
+  transform: translateZ(38px);
+}
+
+.hero-stamp {
+  transform: translateZ(92px) rotate(-8deg);
+}
+
+.hero-scroll {
+  transform: translateZ(48px);
+}
+
+.hero::before {
+  transform: translateZ(58px) rotateY(-10deg) rotateX(2deg);
+}
+
+.hero::after {
+  transform: translateZ(108px) rotateX(68deg) rotateZ(-18deg);
+}
+
+.collection-item,
+.lookbook-item,
+.campaign-archive-item,
+.why-card,
+.size-guide-card {
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  backface-visibility: hidden;
+}
+
+.collection-item {
+  transform: perspective(1100px)
+    rotateX(var(--card-rotate-x, 0deg))
+    rotateY(var(--card-rotate-y, 0deg));
+  transition:
+    transform 520ms cubic-bezier(.2,.75,.2,1),
+    box-shadow 520ms ease;
+}
+
+.collection-photo {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.collection-photo img {
+  transform: translate3d(var(--card-pointer-x, 0px), var(--card-pointer-y, 0px), 0) scale(1.035);
+  transition: transform 650ms cubic-bezier(.2,.7,.2,1);
+  backface-visibility: hidden;
+}
+
+.collection-meta {
+  position: relative;
+  transform: translateZ(24px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collection-item:hover {
+    transform: perspective(1100px)
+      rotateX(calc(var(--card-rotate-x, 0deg) + 1deg))
+      rotateY(var(--card-rotate-y, 0deg))
+      translate3d(0, -10px, 24px);
+    box-shadow: 0 28px 58px rgba(20,20,20,.17);
+  }
+
+  .collection-item:hover .collection-photo img {
+    transform: translate3d(var(--card-pointer-x, 0px), var(--card-pointer-y, 0px), 34px) scale(1.09);
+  }
+
+  .lookbook-item {
+    transition: transform 650ms cubic-bezier(.2,.7,.2,1), filter 650ms ease;
+  }
+
+  .lookbook-item:hover {
+    transform: perspective(1100px) rotateX(2deg) rotateY(-2deg) translate3d(0,-8px,18px);
+    filter: drop-shadow(0 24px 28px rgba(20,20,20,.16));
+  }
+
+  .lookbook-image {
+    transform-style: preserve-3d;
+    perspective: 900px;
+  }
+
+  .lookbook-image img {
+    transform: translateZ(18px) scale(1.015);
+    transition: transform 850ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  .lookbook-item:hover .lookbook-image img {
+    transform: translateZ(38px) scale(1.055);
+  }
+
+  .campaign-archive-item {
+    transition: transform 650ms cubic-bezier(.2,.7,.2,1), box-shadow 650ms ease;
+  }
+
+  .campaign-archive-item:hover {
+    transform: perspective(1100px) rotateX(1.5deg) rotateY(-1deg) translate3d(0,-8px,20px);
+    box-shadow: 0 28px 54px rgba(0,0,0,.2);
+  }
+
+  .campaign-archive-item > img {
+    transform: translateZ(-12px) scale(1.08);
+    transition: transform 900ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  .campaign-archive-item:hover > img {
+    transform: translateZ(8px) scale(1.12);
+  }
+
+  .why-card,
+  .size-guide-card {
+    transition: transform 420ms cubic-bezier(.2,.7,.2,1), box-shadow 420ms ease;
+  }
+
+  .why-card:hover,
+  .size-guide-card:hover {
+    transform: perspective(900px) rotateX(2deg) translate3d(0,-7px,14px);
+    box-shadow: 0 18px 36px rgba(0,0,0,.12);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-copy {
+    transform: translateZ(24px);
+  }
+
+  .hero-image {
+    transform:
+      translate3d(0, var(--hero-scroll-y, 0px), 0)
+      scale(1.035);
+  }
+
+  .collection-item {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image,
+  .hero-copy,
+  .hero-stamp,
+  .hero-scroll,
+  .collection-item,
+  .lookbook-item,
+  .campaign-archive-item,
+  .why-card,
+  .size-guide-card {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}

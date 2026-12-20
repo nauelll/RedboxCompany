@@ -250,6 +250,8 @@ function App() {
         const y = (latestPointer.clientY - bounds.top) / bounds.height - 0.5;
         hero.style.setProperty("--hero-pointer-x", `${x * -10}px`);
         hero.style.setProperty("--hero-pointer-y", `${y * -8}px`);
+        hero.style.setProperty("--hero-tilt-y", `${x * 3.2}deg`);
+        hero.style.setProperty("--hero-tilt-x", `${y * -2.4}deg`);
         hero.style.setProperty("--hero-overlay-opacity", `${0.92 + Math.abs(x) * 0.12}`);
       });
     };
@@ -264,6 +266,8 @@ function App() {
       pointerFrame = 0;
       hero.style.setProperty("--hero-pointer-x", "0px");
       hero.style.setProperty("--hero-pointer-y", "0px");
+      hero.style.setProperty("--hero-tilt-x", "0deg");
+      hero.style.setProperty("--hero-tilt-y", "0deg");
       hero.style.setProperty("--hero-overlay-opacity", "1");
     };
 
@@ -343,6 +347,8 @@ function App() {
         if (activeCollection && activeCollection !== collection) {
           activeCollection.style.removeProperty("--card-pointer-x");
           activeCollection.style.removeProperty("--card-pointer-y");
+          activeCollection.style.removeProperty("--card-rotate-x");
+          activeCollection.style.removeProperty("--card-rotate-y");
         }
         activeCollection = collection;
         if (collection) {
@@ -351,6 +357,8 @@ function App() {
           const y = (clientY - bounds.top - bounds.height / 2) / bounds.height;
           collection.style.setProperty("--card-pointer-x", `${x * -5}px`);
           collection.style.setProperty("--card-pointer-y", `${y * -5}px`);
+          collection.style.setProperty("--card-rotate-y", `${x * 7}deg`);
+          collection.style.setProperty("--card-rotate-x", `${y * -7}deg`);
         }
       });
     };
@@ -360,6 +368,8 @@ function App() {
       cursor.classList.remove("has-label");
       activeCollection?.style.removeProperty("--card-pointer-x");
       activeCollection?.style.removeProperty("--card-pointer-y");
+      activeCollection?.style.removeProperty("--card-rotate-x");
+      activeCollection?.style.removeProperty("--card-rotate-y");
       activeCollection = null;
     };
     const enter = () => cursor.classList.remove("is-hidden");
