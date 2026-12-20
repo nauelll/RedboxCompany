@@ -269,3 +269,50 @@ footer>a:last-child:hover{color:#ff5960;border-color:#ff5960}
   footer small{grid-column:1/2;grid-row:auto;font-size:7px;line-height:1.7}
   footer>a:last-child{grid-column:2/3;grid-row:auto;font-size:7px}
 }
+
+
+/* MANIFESTO — OFFICIAL REDBOX LOGO, NO LETTER ORB */
+.manifesto{min-height:500px;padding:110px 12%;display:flex;align-items:flex-start}
+.manifesto>div:not(.manifesto-brandmark){position:relative;z-index:2;max-width:650px}
+.manifesto-brandmark{
+  position:absolute;
+  right:9%;
+  top:50%;
+  width:min(31vw,360px);
+  transform:translateY(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1;
+  pointer-events:none;
+}
+.manifesto-brandmark img{
+  display:block;
+  width:100%;
+  max-height:180px;
+  object-fit:contain;
+  filter:drop-shadow(0 18px 35px #e5232d22);
+}
+.manifesto-brandmark:before,.manifesto-brandmark:after{content:none!important}
+.manifesto>small{z-index:2}
+@media(max-width:900px){
+  .manifesto{padding:90px 8%;min-height:470px}
+  .manifesto-brandmark{right:2%;width:32vw;opacity:.9}
+  .manifesto h2{font-size:clamp(52px,7vw,78px)}
+}
+@media(max-width:640px){
+  .manifesto{min-height:0;padding:76px 7% 112px;display:block}
+  .manifesto>div:not(.manifesto-brandmark){max-width:100%}
+  .manifesto h2{font-size:clamp(48px,12vw,60px)}
+  .manifesto-brandmark{
+    position:relative;
+    top:auto;
+    right:auto;
+    transform:none;
+    width:min(68%,260px);
+    margin:38px auto 0;
+    opacity:1;
+  }
+  .manifesto-brandmark img{max-height:110px}
+  .manifesto>small{left:7%;bottom:25px;font-size:7px}
+}
