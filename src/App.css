@@ -316,3 +316,219 @@ footer>a:last-child:hover{color:#ff5960;border-color:#ff5960}
   .manifesto-brandmark img{max-height:110px}
   .manifesto>small{left:7%;bottom:25px;font-size:7px}
 }
+
+ 
+/* =========================================================
+   REDBOX MOBILE FINISH — responsive polish
+   Desktop rules remain untouched; scoped to <= 640px.
+   ========================================================= */
+@media (max-width: 640px) {
+  html { scroll-padding-top: 76px; }
+  body { overflow-x: clip; }
+  .topline {
+    min-height: 26px;
+    height: auto;
+    padding: 6px 12px;
+    gap: 7px;
+    font-size: 7px;
+    letter-spacing: .07em;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .header, .header.compact {
+    height: 64px;
+    padding-inline: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+  .logo img { width: 112px; max-height: 40px; }
+  .menu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+    border: 1px solid rgba(23,23,23,.14);
+    border-radius: 2px;
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav {
+    top: calc(100% + 1px);
+    padding: 10px 20px 20px;
+    box-shadow: 0 18px 28px rgba(0,0,0,.08);
+    max-height: calc(100svh - 92px);
+    overflow-y: auto;
+  }
+  .nav a {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    font-size: 10px;
+  }
+  .nav .nav-cta { justify-content: center; min-height: 48px; }
+
+  .hero {
+    padding: 62px 20px 52px;
+    background: linear-gradient(180deg,#f7f6f3 0%,#f7f6f3 57%,#efede8 57%,#efede8 100%);
+  }
+  .hero-copy { width: 100%; }
+  .hero .eyebrow { margin-bottom: 18px; font-size: 8px; line-height: 1.6; }
+  .hero h1 {
+    font-size: clamp(48px, 13.2vw, 70px);
+    line-height: .9;
+    letter-spacing: -.075em;
+    overflow-wrap: normal;
+  }
+  .lead { max-width: 36ch; font-size: 12px; line-height: 1.75; margin: 18px 0 22px; }
+  .actions { flex-wrap: wrap; gap: 17px 20px; }
+  .red-button { min-height: 48px; padding: 15px 17px; font-size: 9px; }
+  .underlink { min-height: 34px; display: inline-flex; align-items: center; font-size: 9px; }
+  .hero-foot { margin-top: 28px; gap: 18px; font-size: 7px; line-height: 1.5; }
+  .stage {
+    width: calc(100% + 24px);
+    height: clamp(250px, 74vw, 330px);
+    margin: 16px -12px 0;
+    overflow: hidden;
+    transform: none;
+  }
+  .scene3d { inset: -2% -5%; }
+  .stage-caption { width: 90%; bottom: 4px; font-size: 7px; }
+  .ticker { padding: 12px 0; }
+  .ticker span { font-size: 9px; padding-right: 18px; }
+
+  .section { padding: 66px 20px; }
+  .section-head { margin-bottom: 28px; }
+  .section-head h2 { font-size: clamp(39px, 11vw, 54px); line-height: .94; }
+  .section-head > p { margin-top: 13px; max-width: 36ch; font-size: 11px; line-height: 1.7; }
+  .eyebrow { margin-bottom: 15px; font-size: 8px; letter-spacing: .12em; }
+  .category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .category-grid > .reveal,
+  .category-grid > .reveal:nth-child(4),
+  .category-grid > .reveal:nth-child(5) { grid-column: span 1; min-width: 0; }
+  .category-art { height: clamp(150px, 47vw, 205px); }
+  .fashion-backdrop { width: 68%; height: auto; aspect-ratio: 1; }
+  .garment { width: 88%; height: 86%; }
+  .garment-pants { width: 74%; }
+  .fashion-index { top: 9px; left: 9px; font-size: 6px; }
+  .fashion-stamp { width: 28px; height: 28px; top: 28px; right: 8px; font-size: 10px; }
+  .fashion-stamp span { font-size: 6px; }
+  .category-art > small { left: 9px; bottom: 9px; font-size: 6px; }
+  .category-meta { min-height: 76px; padding: 12px 10px; gap: 6px; align-items: flex-start; }
+  .category-meta h3 { font-size: clamp(10px, 2.9vw, 12px); line-height: 1.25; }
+  .category-meta p { font-size: 8px; line-height: 1.45; }
+  .category-meta > b { font-size: 17px; flex: 0 0 auto; }
+
+  .manifesto { padding: 66px 20px 100px; }
+  .manifesto h2 { font-size: clamp(43px, 11.5vw, 58px); line-height: .94; }
+  .manifesto > div > p:last-child { font-size: 12px; line-height: 1.8; margin-top: 18px; }
+  .manifesto-brandmark { width: min(72%, 245px); margin-top: 30px; }
+  .manifesto-brandmark img { max-height: 92px; }
+
+  .size-section { padding-inline: 0; }
+  .size-section > .reveal { padding-inline: 20px; }
+  .size-section .section-head { margin-bottom: 24px; }
+  .size-panel { display: flex; flex-direction: column; }
+  .size-tabs {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding: 0 20px 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    border: 0;
+    scrollbar-width: thin;
+  }
+  .size-tabs button,
+  .size-tabs button:last-child {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 174px;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    text-align: left;
+    font-size: 8px;
+    line-height: 1.4;
+    scroll-snap-align: start;
+  }
+  .size-tabs button.active { border-color: var(--red); }
+  .table-box { padding: 22px 20px 24px; min-width: 0; }
+  .table-box > p { font-size: 8px; line-height: 1.5; margin-bottom: 14px; }
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #eee;
+  }
+  .table-scroll table { min-width: 430px; }
+  .table-scroll th { padding: 12px 10px; font-size: 8px; white-space: nowrap; }
+  .table-scroll td { padding: 14px 10px; font-size: 11px; white-space: nowrap; }
+  .table-box > small { font-size: 9px; line-height: 1.6; }
+
+  .story { padding: 70px 20px; }
+  .story h2 { font-size: clamp(39px, 10.6vw, 55px); line-height: .96; }
+  .story-bottom { gap: 24px; margin-top: 28px; padding-top: 22px; }
+  .story-bottom > p { font-size: 12px; line-height: 1.8; }
+  .values { gap: 10px; }
+  .values span { padding-bottom: 11px; font-size: 8px; }
+  .values b { margin-right: 12px; }
+
+  .faq.section { padding: 68px 20px; gap: 24px; }
+  .faq h2 { font-size: clamp(40px, 11vw, 54px); line-height: .95; }
+  .faq-item button { min-height: 54px; gap: 14px; padding: 15px 0; font-size: 11px; }
+  .faq-item button b { flex: 0 0 26px; width: 26px; height: 26px; }
+  .faq-item p { margin: 0 8px 18px 0; font-size: 11px; line-height: 1.75; }
+
+  .contact { padding: 68px 20px; gap: 34px; }
+  .contact h2 { font-size: clamp(48px, 13vw, 62px); line-height: .95; }
+  .contact > div:first-child > p:not(.eyebrow) { font-size: 12px; line-height: 1.75; }
+  .socials a { min-height: 58px; grid-template-columns: minmax(70px,.75fr) minmax(0,1.2fr) 18px; gap: 8px; padding: 13px 0; }
+  .socials span { font-size: 8px; }
+  .socials b { font-size: 10px; overflow-wrap: anywhere; }
+  .socials i { font-size: 15px; }
+
+  footer {
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 14px 10px;
+    padding: 24px 20px calc(26px + env(safe-area-inset-bottom));
+  }
+  footer img { width: 112px; }
+  footer span { max-width: 30ch; font-size: 7px; line-height: 1.7; }
+  footer small { font-size: 6px; line-height: 1.6; }
+  footer > a:last-child { font-size: 7px; }
+  .whatsapp {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
+    z-index: 50;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero { padding-inline: 17px; }
+  .hero h1 { font-size: clamp(45px, 12.8vw, 54px); }
+  .stage { height: 248px; }
+  .section-head h2 { font-size: 39px; }
+  .category-grid { gap: 10px; }
+  .category-art { height: 148px; }
+  .category-meta { padding: 10px 8px; }
+  .category-meta h3 { font-size: 10px; }
+  .manifesto h2 { font-size: 42px; }
+}
+
+@media (hover: none) {
+  .category:hover { transform: none; }
+  .category:hover .garment { transform: none; }
+  .red-button:hover { transform: none; box-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene3d { touch-action: pan-y; }
+}
