@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import { REDBOX, SOCIAL_LINKS } from "./data/brand.js";
 import { CAMPAIGNS, LOOKBOOK_ITEMS } from "./data/editorial.js";
@@ -33,24 +33,24 @@ const faqs = [
 ];
 
 function Reveal({ children, className = "" }) {
+  const elementRef = useRef(null);
   useEffect(() => {
-    const nodes = document.querySelectorAll(".reveal:not(.is-visible)");
+    const node = elementRef.current;
+    if (!node) return undefined;
     if (!("IntersectionObserver" in window)) {
-      nodes.forEach((node) => node.classList.add("is-visible"));
-      return;
+      node.classList.add("is-visible");
+      return undefined;
     }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    nodes.forEach((node) => observer.observe(node));
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        node.classList.add("is-visible");
+        observer.disconnect();
+      }
+    }, { threshold: 0.08, rootMargin: "0px 0px -35px 0px" });
+    observer.observe(node);
     return () => observer.disconnect();
   }, []);
-  return <div className={`reveal ${className}`}>{children}</div>;
+  return <div ref={elementRef} className={`reveal ${className}`}>{children}</div>;
 }
 
 function App() {
