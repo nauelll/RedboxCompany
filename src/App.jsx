@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
+import "./redesign-v2.css";
 import "./responsive-images.css";
 import { REDBOX, SOCIAL_LINKS } from "./data/brand.js";
 import { CAMPAIGNS, LOOKBOOK_ITEMS } from "./data/editorial.js";
