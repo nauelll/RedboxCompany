@@ -1150,3 +1150,32 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .editorial-3d-label{font-size:7px;left:10px;right:10px;bottom:10px}
   .scene3d{opacity:.12}
 }
+
+
+/* REDBOX KIDS — larger editorial image */
+.stage{min-height:560px}
+.editorial-3d{
+  width:min(78%,390px);
+  height:94%;
+  max-height:520px;
+}
+@media(max-width:900px){
+  .stage{min-height:500px}
+  .editorial-3d{width:min(78%,370px);height:94%;max-height:470px}
+}
+@media(max-width:640px){
+  .stage{
+    height:clamp(430px,112vw,500px);
+    min-height:0;
+    overflow:hidden;
+  }
+  .editorial-3d{
+    width:auto;
+    height:94%;
+    max-height:470px;
+    aspect-ratio:2/3;
+    padding:6px;
+    top:48%;
+  }
+  .editorial-3d-label{font-size:8px;left:12px;right:12px;bottom:12px}
+}
