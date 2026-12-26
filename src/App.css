@@ -1567,3 +1567,42 @@ footer { flex-wrap: wrap; line-height: 1.7; }
   .faq.section { padding: 54px 18px !important; }
   .contact { padding: 56px 18px !important; }
 }
+
+
+/* NAUELL TECH — refined developer marquee */
+.topline {
+  height: 30px !important;
+  min-height: 30px !important;
+  background: #101010 !important;
+  color: #f5f3ef !important;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.topline-track {
+  animation-duration: 34s !important;
+}
+.topline-track span {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 42px !important;
+  color: #f5f3ef !important;
+  font: 500 9px var(--mono) !important;
+  letter-spacing: .17em !important;
+  text-transform: uppercase;
+}
+.topline-track span::after {
+  content: "✳";
+  display: inline-block;
+  margin-left: 42px;
+  color: #e5232d;
+  font-size: 10px;
+}
+@media (max-width: 640px) {
+  .topline { height: 28px !important; min-height: 28px !important; }
+  .topline-track { animation-duration: 34s !important; }
+  .topline-track span {
+    padding-right: 26px !important;
+    font-size: 7px !important;
+    letter-spacing: .13em !important;
+  }
+  .topline-track span::after { margin-left: 26px; }
+}
