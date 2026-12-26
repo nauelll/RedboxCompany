@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import Scene3D from "./Scene3D.jsx";
-import editorialImage from "../assets/images/redbox-kids-editorial.webp";
+const editorialImage = "/assets/images/redbox-kids-editorial.webp";
 import { REDBOX, SOCIAL_LINKS } from "./data/brand.js";
 
 const nav = [["Koleksi","#collection"],["Panduan Size","#size-guide"],["Cerita Kami","#story"],["Kontak","#contact"]];
