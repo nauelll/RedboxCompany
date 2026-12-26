@@ -1869,3 +1869,20 @@ footer { padding-inline: var(--layout-gutter); }
 @media (prefers-reduced-motion: reduce) {
   .topline-track, .ticker > div { animation: none !important; }
 }
+
+@media (max-width: 640px) {
+  .stage {
+    display: block;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    padding: 0;
+  }
+  .editorial-3d {
+    display: block;
+    width: min(100%, 420px);
+    aspect-ratio: 2 / 3;
+    height: auto;
+    margin-inline: auto;
+  }
+}
