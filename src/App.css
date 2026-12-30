@@ -2014,3 +2014,187 @@ footer { padding-inline: var(--layout-gutter); }
 @keyframes welcomeLogoShine{0%,18%{transform:translateX(-120%)}65%,100%{transform:translateX(120%)}}
 @media(max-width:640px){.welcome-center{width:min(68vw,270px)!important;gap:11px!important}.welcome-logo-wrap{padding:15px 16px!important;border-radius:15px!important}.welcome-logo{width:min(100%,165px)!important;max-height:68px!important}.welcome-kicker{font-size:7px!important}.welcome-tagline{font-size:6px!important;letter-spacing:.2em!important}}
 @media(prefers-reduced-motion:reduce){.welcome-logo,.welcome-logo-wrap::before{animation:none!important}.welcome-logo{transform:none!important}}
+
+
+/* =========================================================
+   REDBOX DESKTOP EXPERIENCE — unified wide-screen layout
+   Applies only to desktop; mobile/tablet layouts are preserved.
+   ========================================================= */
+@media (min-width: 901px) {
+  :root {
+    --desktop-content: 1480px;
+    --desktop-gutter: max(56px, calc((100vw - var(--desktop-content)) / 2 + 64px));
+  }
+
+  html { scroll-padding-top: 104px; }
+  body { overflow-x: clip; }
+  .topline { height: 32px; font-size: 9px; letter-spacing: .17em; }
+  .header, .header.compact {
+    height: 88px;
+    padding-inline: var(--desktop-gutter);
+  }
+  .header.compact { height: 74px; }
+  .logo img { width: 156px; max-height: 52px; }
+  .nav { gap: clamp(22px, 2.2vw, 38px); }
+  .nav a { font-size: 10px; letter-spacing: .1em; }
+  .nav .nav-cta { padding: 15px 21px; }
+
+  .hero {
+    width: 100%;
+    min-height: min(760px, calc(100svh - 120px));
+    height: min(820px, calc(100svh - 120px));
+    padding: clamp(64px, 6vw, 96px) var(--desktop-gutter) 78px;
+    grid-template-columns: minmax(0, .92fr) minmax(480px, 1.08fr);
+    column-gap: clamp(48px, 6vw, 100px);
+  }
+  .hero-copy { width: 100%; max-width: 650px; }
+  .hero .eyebrow { font-size: 10px; margin-bottom: 28px; }
+  .hero h1 { font-size: clamp(76px, 6.5vw, 112px); line-height: .88; }
+  .lead { max-width: 46ch; font-size: 15px; line-height: 1.9; margin: 30px 0 34px; }
+  .actions { gap: 32px; }
+  .red-button { min-height: 54px; padding: 18px 24px; font-size: 10px; }
+  .hero-foot { margin-top: clamp(52px, 6vh, 78px); gap: 42px; font-size: 9px; }
+  .stage {
+    width: 100%;
+    height: clamp(440px, 36vw, 570px);
+    min-width: 0;
+    transform: none;
+  }
+  .scene3d { inset: -7% -7%; }
+  .stage-caption { width: 76%; bottom: 5px; font-size: 9px; }
+  .stage > .chip { font-size: 9px; }
+  .chip-one { right: 2%; top: 15%; }
+  .chip-two { left: 4%; bottom: 19%; }
+  .scroll { left: var(--desktop-gutter); bottom: 27px; font-size: 9px; }
+
+  .ticker { padding: 18px 0; }
+  .ticker span { font-size: 11px; letter-spacing: .18em; }
+
+  .section {
+    padding: var(--section-space) var(--desktop-gutter);
+  }
+  .section-head {
+    max-width: var(--desktop-content);
+    margin: 0 auto clamp(42px, 4vw, 64px);
+    align-items: end;
+    gap: 64px;
+  }
+  .section-head h2 { font-size: clamp(64px, 5.4vw, 88px); }
+  .section-head > p { max-width: 390px; font-size: 13px; line-height: 1.9; }
+  .collection.section { padding-top: clamp(100px, 9vw, 138px); padding-bottom: clamp(100px, 9vw, 138px); }
+  .category-grid {
+    max-width: var(--desktop-content);
+    margin-inline: auto;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(16px, 1.5vw, 24px);
+  }
+  .category-grid > .reveal,
+  .category-grid > .reveal:nth-child(4),
+  .category-grid > .reveal:nth-child(5) { grid-column: span 4; min-width: 0; }
+  .category-art { aspect-ratio: 1 / 1 !important; }
+  .category-meta { min-height: 94px; padding: 20px 22px; }
+  .category-meta h3 { font-size: 14px; }
+  .category-meta p { font-size: 11px; }
+  .category-meta > b { font-size: 23px; }
+
+  .shopee-promo {
+    width: min(100%, var(--desktop-content));
+    margin: 72px auto 0;
+    padding: clamp(38px, 4vw, 62px);
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    gap: clamp(28px, 4vw, 64px);
+  }
+  .shopee-promo-mark { width: 90px; height: 90px; }
+  .shopee-promo-mark img { width: 58px; height: 58px; }
+  .shopee-promo-copy h2 { font-size: clamp(42px, 3.4vw, 58px); }
+  .shopee-promo-copy > p:not(.eyebrow) { font-size: 14px; max-width: 580px; }
+  .shopee-promo-button { min-width: 250px; padding: 18px 20px; }
+
+  .manifesto {
+    min-height: 570px;
+    padding: 120px var(--desktop-gutter);
+  }
+  .manifesto > div:not(.manifesto-brandmark) { max-width: 680px; }
+  .manifesto h2 { font-size: clamp(74px, 6.2vw, 100px); }
+  .manifesto > div > p:last-child { max-width: 470px; font-size: 14px; line-height: 2; }
+  .manifesto-brandmark { width: min(32vw, 430px); right: max(8%, calc((100vw - var(--desktop-content)) / 2 + 20px)); }
+  .manifesto-brandmark img { width: 72%; padding: 26px; }
+  .manifesto > small { left: var(--desktop-gutter); bottom: 34px; }
+
+  .size-section { padding-top: 120px; padding-bottom: 130px; }
+  .size-section > .reveal,
+  .size-section > .size-panel {
+    width: min(100%, var(--desktop-content));
+    margin-inline: auto;
+  }
+  .size-section .section-head { margin-bottom: 52px; }
+  .size-panel {
+    grid-template-columns: minmax(270px, 320px) minmax(0, 1fr);
+    box-shadow: 0 22px 70px rgba(23,23,23,.055);
+  }
+  .size-tabs button { min-height: 70px; padding: 20px 24px; font-size: 10px; line-height: 1.6; }
+  .table-box { padding: clamp(34px, 4vw, 58px); }
+  .table-box > p { font-size: 10px; margin-bottom: 30px; }
+  .table-scroll { overflow: visible; }
+  .table-scroll table { min-width: 0; }
+  th { padding: 16px 14px; font-size: 10px; }
+  td { padding: 21px 14px; font-size: 15px; }
+  .table-box > small { font-size: 11px; margin-top: 22px; }
+
+  .story { padding: 130px var(--desktop-gutter); }
+  .story > .reveal { max-width: var(--desktop-content); margin-inline: auto; }
+  .story h2 { font-size: clamp(72px, 6vw, 96px); }
+  .story-bottom { grid-template-columns: minmax(0, 1fr) minmax(360px, .9fr); gap: clamp(80px, 10vw, 170px); margin-top: 70px; padding-top: 38px; }
+  .story-bottom > p { max-width: 520px; font-size: 14px; line-height: 2; }
+  .values span { font-size: 11px; padding-bottom: 17px; }
+
+  .faq.section {
+    padding: 120px var(--desktop-gutter);
+    grid-template-columns: minmax(320px, .85fr) minmax(0, 1.15fr);
+    gap: clamp(72px, 8vw, 140px);
+  }
+  .faq > div:first-child { max-width: 500px; }
+  .faq h2 { font-size: clamp(62px, 5vw, 82px); }
+  .faq-item button { min-height: 72px; font-size: 15px; }
+  .faq-item p { font-size: 13px; }
+
+  .contact {
+    padding: 118px var(--desktop-gutter);
+    grid-template-columns: minmax(0, 1fr) minmax(440px, .95fr);
+    gap: clamp(72px, 8vw, 140px);
+  }
+  .contact > div:first-child { max-width: 620px; }
+  .contact h2 { font-size: clamp(76px, 6vw, 100px); }
+  .contact > div:first-child > p:not(.eyebrow) { font-size: 14px; line-height: 1.95; }
+  .socials { gap: 16px; }
+  .socials a.social-card { min-height: 116px; padding: 20px; grid-template-columns: 50px minmax(0,1fr) 18px; }
+  .socials a.social-card:hover { padding: 20px; }
+  .social-icon { width: 48px; height: 48px; }
+  .social-copy b { font-size: 13px; }
+  .social-copy small { font-size: 10px; }
+
+  footer {
+    min-height: 126px;
+    padding: 30px var(--desktop-gutter);
+    grid-template-columns: 1fr 1.3fr 1fr auto;
+    gap: 34px;
+  }
+  footer img { width: 140px; }
+  footer span, footer small, footer > a:last-child { font-size: 9px; }
+  .whatsapp { width: 56px; height: 56px; right: 32px; bottom: 30px; }
+  .mobile-notch { display: none !important; }
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .hero { grid-template-columns: minmax(0, .95fr) minmax(380px, 1.05fr); column-gap: 30px; }
+  .hero h1 { font-size: clamp(68px, 7vw, 82px); }
+  .stage { height: 420px; }
+  .nav { gap: 17px; }
+  .nav a { font-size: 9px; }
+  .nav .nav-cta { padding: 13px 14px; }
+  .manifesto-brandmark { width: 31vw; right: 3%; opacity: .78; }
+  .contact { grid-template-columns: minmax(0, .9fr) minmax(380px, 1.1fr); gap: 42px; }
+  .socials a.social-card { grid-template-columns: 38px minmax(0,1fr) 14px; gap: 8px; padding: 13px; }
+  .socials a.social-card:hover { padding: 13px; }
+  .social-icon { width: 38px; height: 38px; }
+}
