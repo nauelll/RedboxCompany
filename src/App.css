@@ -1936,3 +1936,23 @@ footer { padding-inline: var(--layout-gutter); }
   .whatsapp { bottom:calc(88px + env(safe-area-inset-bottom)) !important; }
   footer { padding-bottom:28px !important; }
 }
+
+/* FIXED MOBILE NAV: stays anchored while scrolling without covering page content */
+@media (max-width:640px) {
+  body { padding-bottom:calc(118px + env(safe-area-inset-bottom)) !important; }
+  .mobile-notch {
+    position:fixed !important;
+    left:50% !important;
+    right:auto !important;
+    bottom:calc(12px + env(safe-area-inset-bottom)) !important;
+    width:min(92vw,430px) !important;
+    min-height:62px !important;
+    transform:translate3d(-50%,0,0) !important;
+    margin:0 !important;
+    z-index:1000 !important;
+    will-change:transform;
+  }
+  .mobile-notch a { min-height:46px; }
+  .mobile-notch a:active { transform:scale(.97); }
+  footer { padding-bottom:34px !important; }
+}
