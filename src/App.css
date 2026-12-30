@@ -1956,3 +1956,34 @@ footer { padding-inline: var(--layout-gutter); }
   .mobile-notch a:active { transform:scale(.97); }
   footer { padding-bottom:34px !important; }
 }
+
+
+/* REDBOX 3-second premium welcome loader */
+.welcome-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;color:#f7f6f3;background:radial-gradient(ellipse at 50% 42%,#3b1719 0%,#1c1112 38%,#090909 78%);opacity:1;visibility:visible;transition:opacity .65s cubic-bezier(.22,.8,.2,1),visibility .65s;isolation:isolate}
+.welcome-screen.welcome-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-grain{position:absolute;inset:0;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+.welcome-orbit{position:absolute;left:50%;top:43%;width:min(78vw,570px);aspect-ratio:1;border:1px solid #ef343522;border-radius:50%;transform:translate(-50%,-50%);animation:welcomeOrbit 16s linear infinite}
+.welcome-orbit::before,.welcome-orbit::after{content:"";position:absolute;inset:12%;border:1px solid #ffffff0b;border-radius:50%}
+.welcome-orbit::after{inset:25%;border-color:#e5232d24}
+.welcome-orbit-two{width:min(94vw,690px);border-style:dashed;border-color:#ffffff0c;animation-direction:reverse;animation-duration:28s}
+.welcome-center{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:25px;transform:translateY(-2vh);animation:welcomeEnter .9s cubic-bezier(.16,1,.3,1) both}
+.welcome-robot{position:relative;width:190px;height:205px;cursor:pointer;filter:drop-shadow(0 20px 35px #0009);animation:robotFloat 3s ease-in-out infinite}
+.robot-antenna{position:absolute;left:50%;top:0;width:4px;height:19px;transform:translateX(-50%);background:linear-gradient(#eee,#777);border-radius:5px}
+.robot-antenna::before{content:"";position:absolute;left:50%;top:-8px;width:11px;height:11px;transform:translateX(-50%);border-radius:50%;background:#e5232d;box-shadow:0 0 17px #ff3444}
+.robot-head{position:absolute;top:20px;left:15px;width:160px;height:112px;border:2px solid #b9b9b9;border-radius:38px 38px 31px 31px;background:linear-gradient(145deg,#f4f1ed 0%,#a9a9a9 45%,#5a5a5a 100%);box-shadow:inset 0 5px 9px #fff9,inset 0 -12px 18px #0005,0 0 0 7px #ffffff0a,0 0 38px #e5232d24}
+.robot-ear{position:absolute;top:37px;width:13px;height:35px;border-radius:7px;background:linear-gradient(90deg,#555,#ddd,#666);border:1px solid #aaa}.robot-ear-left{left:-12px}.robot-ear-right{right:-12px}
+.robot-eyes{position:absolute;left:25px;right:25px;top:34px;display:flex;justify-content:space-between}
+.robot-eyes i{width:31px;height:24px;border-radius:13px;background:radial-gradient(ellipse at 50% 35%,#fff 0%,#f4f4f4 14%,#ff3345 38%,#b90018 72%,#41000b 100%);box-shadow:0 0 13px #ff233b, inset 0 -3px 5px #65000c;animation:robotBlink 4s infinite}
+.robot-mouth{position:absolute;left:50%;bottom:17px;width:32px;height:9px;transform:translateX(-50%);border-bottom:3px solid #292929;border-radius:0 0 50% 50%;transition:all .25s}
+.robot-body{position:absolute;left:38px;top:133px;width:114px;height:70px;border:1px solid #aaa;border-radius:23px 23px 15px 15px;background:linear-gradient(135deg,#e5232d,#a80d1b 70%,#4b080e);box-shadow:inset 0 3px 7px #ffffff55,0 10px 20px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.robot-body::before{content:"";position:absolute;top:-8px;width:38px;height:12px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#777,#eee,#777)}
+.robot-chest-mark{font:800 22px 'Space Grotesk',sans-serif;letter-spacing:-2px;color:#fff;text-shadow:0 2px 3px #5b0008}.robot-shirt-label{font:600 7px 'DM Mono',monospace;letter-spacing:2px;color:#ffe7e7}
+.robot-neck{position:absolute;top:126px;left:50%;width:35px;height:12px;transform:translateX(-50%);background:linear-gradient(90deg,#666,#ddd,#555)}
+.robot-angry .robot-eyes i{height:19px;border-radius:5px 5px 13px 13px;background:linear-gradient(180deg,#ffb3b3,#fa102d 60%,#79000c);transform:rotate(-10deg)}
+.robot-angry .robot-eyes i:last-child{transform:rotate(10deg)}
+.robot-angry .robot-mouth{width:25px;height:12px;border:0;border-top:3px solid #292929;border-radius:50%;bottom:15px}
+.welcome-wordmark{text-align:center;display:grid;gap:5px}.welcome-wordmark>span{font:500 9px var(--mono);letter-spacing:.32em;color:#c5b8b8}.welcome-wordmark strong{font:700 clamp(35px,8vw,52px)/1 'Space Grotesk',sans-serif;letter-spacing:.1em}.welcome-wordmark strong span{color:#e5232d}.welcome-wordmark small{margin-top:6px;font:9px var(--mono);letter-spacing:.22em;color:#a99b9b}
+.welcome-bottom{position:absolute;z-index:2;left:7%;right:7%;bottom:max(28px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:18px;color:#968989;font:8px var(--mono);letter-spacing:.13em}.welcome-progress{height:2px;flex:1;overflow:hidden;background:#ffffff20}.welcome-progress i{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#9d101b,#ff4654);animation:welcomeProgress 3s linear forwards;box-shadow:0 0 10px #e5232d}
+@keyframes welcomeProgress{to{transform:scaleX(1)}}@keyframes welcomeEnter{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(-2vh) scale(1)}}@keyframes robotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes welcomeOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes robotBlink{0%,45%,48%,100%{transform:scaleY(1)}46%,47%{transform:scaleY(.12)}}
+@media(max-width:640px){.welcome-center{gap:19px;transform:translateY(-3vh)}.welcome-robot{transform:scale(.88);margin-bottom:-10px}.welcome-wordmark strong{font-size:39px}.welcome-bottom{left:18px;right:18px;gap:10px;font-size:7px}.welcome-orbit{top:40%;width:94vw}.welcome-orbit-two{width:118vw}}
+@media(prefers-reduced-motion:reduce){.welcome-screen *{animation:none!important}.welcome-progress i{transform:scaleX(1)}}
