@@ -1909,3 +1909,30 @@ footer { padding-inline: var(--layout-gutter); }
 .shopee-promo-button small { color: #ffe0d8; font-size: 9px; }
 .shopee-promo-button strong { font-size: 21px; }
 @media (max-width: 760px) { .shopee-promo { grid-template-columns: 58px minmax(0,1fr); gap: 18px; padding: 24px 20px; } .shopee-promo-mark { width: 56px; height: 56px; border-radius: 16px; } .shopee-promo-mark svg { width: 38px; height: 38px; } .shopee-promo-copy h2 { font-size: clamp(27px, 8vw, 39px); } .shopee-promo-copy > p:not(.eyebrow) { font-size: 11px; } .shopee-promo-button { grid-column: 1 / -1; min-width: 0; } }
+
+
+/* MOBILE NOTCH NAVIGATION + SEPARATE PAGE ROUTES */
+.mobile-notch { display:none; }
+.nav a.active { color:var(--red); }
+@media (max-width:640px) {
+  body { padding-bottom:calc(82px + env(safe-area-inset-bottom)); }
+  .header { height:64px !important; }
+  .header .menu { display:none !important; }
+  .header .nav { display:none !important; }
+  .mobile-notch {
+    position:fixed; z-index:60; left:50%; bottom:calc(10px + env(safe-area-inset-bottom));
+    transform:translateX(-50%); width:min(94vw,470px); min-height:66px;
+    display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:center;
+    padding:7px 10px 8px; gap:2px; color:#f7f6f3;
+    background:rgba(20,20,20,.94); border:1px solid rgba(255,255,255,.12);
+    border-radius:25px; box-shadow:0 12px 38px rgba(0,0,0,.25);
+    backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+  }
+  .mobile-notch::before { content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:54px; height:3px; background:#e5232d; border-radius:0 0 5px 5px; opacity:.9; }
+  .mobile-notch a { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:5px 1px; border-radius:16px; color:#a9a9a9; transition:color .2s,background .2s; }
+  .mobile-notch a.active { color:#fff; background:rgba(229,35,45,.2); }
+  .notch-icon { font:22px/1 'Space Grotesk',sans-serif; height:23px; }
+  .mobile-notch small { font:7px var(--mono); white-space:nowrap; letter-spacing:-.02em; }
+  .whatsapp { bottom:calc(88px + env(safe-area-inset-bottom)) !important; }
+  footer { padding-bottom:28px !important; }
+}
