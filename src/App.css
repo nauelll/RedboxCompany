@@ -1886,3 +1886,26 @@ footer { padding-inline: var(--layout-gutter); }
     margin-inline: auto;
   }
 }
+
+
+/* Shopee official-store shopping invitation */
+.nav-cta { display: inline-flex; align-items: center; gap: 8px; }
+.nav-cta svg, .red-button svg { width: 19px; height: 19px; flex: 0 0 auto; }
+.shopee-promo { width: min(calc(100% - 2 * var(--layout-gutter)), var(--layout-max)); margin: 0 auto clamp(64px, 8vw, 110px); padding: clamp(28px, 5vw, 58px); display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: center; gap: clamp(20px, 4vw, 48px); color: #fff; background: linear-gradient(120deg, #171717 0%, #29201e 58%, #3b211c 100%); border-radius: 5px; position: relative; overflow: hidden; isolation: isolate; }
+.shopee-promo::after { content: ""; position: absolute; width: 360px; height: 360px; border: 1px solid #ee4d2d33; border-radius: 50%; right: 12%; top: -220px; box-shadow: 0 0 0 28px #ee4d2d0d, 0 0 0 58px #ee4d2d08; z-index: -1; }
+.shopee-promo-mark { width: 82px; height: 82px; display: grid; place-items: center; color: #fff; background: #ee4d2d; border-radius: 22px; box-shadow: 0 12px 32px #ee4d2d40; }
+.shopee-promo-mark svg { width: 52px; height: 52px; }
+.shopee-promo-copy { min-width: 0; }
+.shopee-promo-copy .eyebrow { color: #ff9a83; margin: 0 0 12px; }
+.shopee-promo-copy h2 { margin: 0; font-size: clamp(28px, 4vw, 48px); line-height: .98; letter-spacing: -.045em; }
+.shopee-promo-copy h2 em { color: #ff7658; font-style: normal; }
+.shopee-promo-copy > p:not(.eyebrow) { max-width: 510px; margin: 14px 0 12px; color: #d4cbc6; font-size: 13px; line-height: 1.75; }
+.shopee-store-name { color: #fff; font: 10px var(--mono); letter-spacing: .12em; }
+.shopee-promo-button { min-width: 225px; padding: 16px 18px; display: flex; align-items: center; gap: 12px; color: #fff; background: #ee4d2d; border: 1px solid #ff795f; text-decoration: none; transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+.shopee-promo-button:hover { transform: translateY(-3px); background: #f15a3c; box-shadow: 0 12px 28px #ee4d2d35; }
+.shopee-promo-button svg { width: 34px; height: 34px; flex: 0 0 auto; }
+.shopee-promo-button span { display: grid; gap: 4px; flex: 1; }
+.shopee-promo-button b { font-size: 13px; }
+.shopee-promo-button small { color: #ffe0d8; font-size: 9px; }
+.shopee-promo-button strong { font-size: 21px; }
+@media (max-width: 760px) { .shopee-promo { grid-template-columns: 58px minmax(0,1fr); gap: 18px; padding: 24px 20px; } .shopee-promo-mark { width: 56px; height: 56px; border-radius: 16px; } .shopee-promo-mark svg { width: 38px; height: 38px; } .shopee-promo-copy h2 { font-size: clamp(27px, 8vw, 39px); } .shopee-promo-copy > p:not(.eyebrow) { font-size: 11px; } .shopee-promo-button { grid-column: 1 / -1; min-width: 0; } }
