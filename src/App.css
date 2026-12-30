@@ -1987,3 +1987,13 @@ footer { padding-inline: var(--layout-gutter); }
 @keyframes welcomeProgress{to{transform:scaleX(1)}}@keyframes welcomeEnter{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(-2vh) scale(1)}}@keyframes robotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes welcomeOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes robotBlink{0%,45%,48%,100%{transform:scaleY(1)}46%,47%{transform:scaleY(.12)}}
 @media(max-width:640px){.welcome-center{gap:19px;transform:translateY(-3vh)}.welcome-robot{transform:scale(.88);margin-bottom:-10px}.welcome-wordmark strong{font-size:39px}.welcome-bottom{left:18px;right:18px;gap:10px;font-size:7px}.welcome-orbit{top:40%;width:94vw}.welcome-orbit-two{width:118vw}}
 @media(prefers-reduced-motion:reduce){.welcome-screen *{animation:none!important}.welcome-progress i{transform:scaleX(1)}}
+
+
+/* Welcome screen uses the official REDBOX logo asset from the repository */
+.welcome-center{gap:15px!important;width:min(78vw,460px)}
+.welcome-kicker{font:500 9px var(--mono);letter-spacing:.38em;color:#c7b9b9}
+.welcome-logo-wrap{width:100%;display:grid;place-items:center;padding:26px 24px;border:1px solid #ffffff16;border-radius:22px;background:linear-gradient(145deg,#ffffff0d,#ffffff03);box-shadow:0 24px 80px #0008,inset 0 1px #ffffff12;backdrop-filter:blur(14px)}
+.welcome-logo{display:block;width:min(100%,340px);height:auto;max-height:145px;object-fit:contain;filter:drop-shadow(0 8px 22px #0008);animation:welcomeLogoReveal 1.05s cubic-bezier(.16,1,.3,1) both}
+.welcome-tagline{font:500 8px var(--mono);letter-spacing:.28em;color:#b8a7a7}
+@keyframes welcomeLogoReveal{from{opacity:0;transform:translateY(13px) scale(.96);filter:blur(7px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0) drop-shadow(0 8px 22px #0008)}}
+@media(max-width:640px){.welcome-center{width:min(84vw,390px);gap:13px}.welcome-logo-wrap{padding:22px 16px;border-radius:18px}.welcome-logo{max-height:112px}.welcome-kicker{font-size:8px}.welcome-tagline{font-size:7px;letter-spacing:.22em}}
