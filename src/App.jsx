@@ -33,7 +33,7 @@ function ShopeeMark(){return <svg viewBox="0 0 48 48" aria-hidden="true" focusab
 function Reveal({children}){const ref=useRef(null);const [visible,setVisible]=useState(false);useEffect(()=>{const node=ref.current;if(!node)return;if(!("IntersectionObserver" in window)){setVisible(true);return;}const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setVisible(true);io.disconnect();}},{threshold:.12});io.observe(node);return()=>io.disconnect();},[]);return <div ref={ref} className={visible?"reveal visible":"reveal"}>{children}</div>;}
 export default function App(){
   const [welcomeLoading,setWelcomeLoading]=useState(true),[robotMood,setRobotMood]=useState(false);
-  useEffect(()=>{const timer=window.setTimeout(()=>setWelcomeLoading(false),3000);return()=>window.clearTimeout(timer)},[]);
+  useEffect(()=>{const timer=window.setTimeout(()=>setWelcomeLoading(false),2350);return()=>window.clearTimeout(timer)},[]);
   const [menu,setMenu]=useState(false),[size,setSize]=useState(0),[faq,setFaq]=useState(0),[scrolled,setScrolled]=useState(false),[page,setPage]=useState(readPage);
  useEffect(()=>{const f=()=>setScrolled(window.scrollY>25);const route=()=>setPage(readPage());window.addEventListener("scroll",f,{passive:true});window.addEventListener("hashchange",route);f();route();return()=>{window.removeEventListener("scroll",f);window.removeEventListener("hashchange",route)}},[]);
  const activeSize = sizeData[size] || sizeData[0];
